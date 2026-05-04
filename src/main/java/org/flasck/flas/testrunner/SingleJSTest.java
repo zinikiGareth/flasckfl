@@ -110,7 +110,7 @@ public class SingleJSTest {
 			if (state != null)
 				state.failed++;
 			if (t instanceof FlasTestException) {
-				JVMRunner.handleError("JS", errors, pw, null, desc, t);
+				JVMRunner.handleError(counter, "JS", errors, pw, null, desc, t);
 				return;
 			} else if (t instanceof TimeoutException) {
 				pw.fail("JS", "step timed out");

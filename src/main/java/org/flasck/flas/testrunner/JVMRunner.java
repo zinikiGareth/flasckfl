@@ -156,11 +156,11 @@ public class JVMRunner extends CommonTestRunner<State>  {
 			if (desc != null)
 				pw.pass("JVM", desc);
 		} catch (Throwable t) {
-			handleError("JVM", errors, pw, state, desc, t);
+			handleError(counter, "JVM", errors, pw, state, desc, t);
 		}
 	}
 
-	public static void handleError(String code, List<String> errors, TestResultWriter pw, CommonState state, String desc, Throwable ex) {
+	public static void handleError(LockingCounter counter, String code, List<String> errors, TestResultWriter pw, CommonState state, String desc, Throwable ex) {
 		if (desc == null)
 			desc = "configure";
 		if (state != null)
@@ -170,6 +170,9 @@ public class JVMRunner extends CommonTestRunner<State>  {
 			e2 = WrappedException.unwrapThrowable(ex);
 		} else {
 			e2 = ex;
+		}
+		if (e2 instanceof RuntimeException) {
+			counter.raise((RuntimeException)e2);
 		}
 		if (e2 instanceof AssertFailed) {
 			AssertFailed af = (AssertFailed) e2;
