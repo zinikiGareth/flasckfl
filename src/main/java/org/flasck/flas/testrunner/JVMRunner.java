@@ -66,6 +66,7 @@ public class JVMRunner extends CommonTestRunner<State>  {
 	public void runUnitTest(TestResultWriter pw, UnitTestCase utc) {
 		String desc = utc.description;
 		try {
+			runtimeErrors.clear();
 			JVMTestHelper helper = new JVMTestHelper(loader, config.projectDir, templates, runtimeErrors, counter);
 			ClientContext cxt = (ClientContext) helper.create();
 			helper.clearBody(cxt);
