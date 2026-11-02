@@ -1184,6 +1184,21 @@ FLBuiltin.concat = function(_cxt, a, b) {
 FLBuiltin.concat.nfargs = function() {
   return 2;
 };
+FLBuiltin.replaceStr = function(_cxt, a, b, c) {
+  a = _cxt.full(a);
+  if (!a)
+    a = "";
+  b = _cxt.full(b);
+  if (!b)
+    b = "";
+  c = _cxt.full(c);
+  if (!c)
+    c = "";
+  return a.replace(b, c);
+};
+FLBuiltin.replaceStr.nfargs = function() {
+  return 3;
+};
 FLBuiltin.nth = function(_cxt, n, list) {
   n = _cxt.full(n);
   if (typeof n != "number")

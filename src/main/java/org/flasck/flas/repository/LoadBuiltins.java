@@ -790,8 +790,10 @@ public class LoadBuiltins {
 	
 	//   -> string functions
 	public static final FunctionDefinition strlen = new FunctionDefinition(FunctionName.function(pos, builtinPkg, "strlen"), 1, null).dontGenerate();
+	public static final FunctionDefinition replaceStr = new FunctionDefinition(FunctionName.function(pos, builtinPkg, "replaceStr"), 3, null).dontGenerate();
 	static {
 		strlen.bindType(new Apply(string, number));
+		replaceStr.bindType(new Apply(string, string, string, string));
 	}
 
 	
@@ -948,6 +950,7 @@ public class LoadBuiltins {
 		repository.functionDefn(errors, hashPair);
 
 		repository.functionDefn(errors, strlen);
+		repository.functionDefn(errors, replaceStr);
 		
 		repository.functionDefn(errors, seconds);
 		repository.functionDefn(errors, milliseconds);
