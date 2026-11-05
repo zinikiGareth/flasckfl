@@ -2515,6 +2515,7 @@ FLCard.prototype._attachHandlers = function(_cxt, rt, div, key, field, option, s
 FLCard.prototype._updateContent = function(_cxt, rt, templateName, field, option, source, value, fromField) {
   if (!rt)
     return;
+  var env2 = _cxt.env;
   value = _cxt.full(value);
   if (typeof value === "undefined" || value == null)
     value = "";
@@ -2532,6 +2533,10 @@ FLCard.prototype._updateContent = function(_cxt, rt, templateName, field, option
   }
   if (value instanceof Html) {
     node.innerHTML = value.state.get("html");
+    var adrs = node.querySelectorAll("a[data-route]");
+    for (var x of adrs) {
+      x.onclick = (ev) => env2.appl.relativeRoute(env2.newContext(), x.dataset.route);
+    }
   } else {
     node.innerHTML = "";
     node.appendChild(document.createTextNode(value));
