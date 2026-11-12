@@ -81,12 +81,20 @@ public class BrowserJSJavaBridge implements JSJavaBridge, WSReceiver, TestModule
 				Object[] args = new Object[ja.length()];
 				for (int i=0;i<ja.length();i++)
 					args[i] = ja.get(i);
-				Object resp = Reflection.call(module, action, args);
-				if (resp == null || !(resp instanceof JSONObject))
-					resp = new JSONObject();
-				((JSONObject) resp).put("action", "response").put("respondingTo", reqId);
-				sendJson(resp.toString());
-				return;
+				try {
+					Object resp = Reflection.call(module, action, args);
+					if (resp == null || !(resp instanceof JSONObject))
+						resp = new JSONObject();
+					((JSONObject) resp).put("action", "response").put("respondingTo", reqId);
+					sendJson(resp.toString());
+					return;
+				} catch (Throwable t) {
+					controller.error(WrappedException.unwrapThrowable(t).toString());
+//					JSONObject resp = new JSONObject();
+//					resp.put("action", "error").put("respondingTo", reqId).put("message", t.toString());
+//					sendJson(resp.toString());
+					return;
+				}
 			}
 			switch (action) {
 			case "ready": {

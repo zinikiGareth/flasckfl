@@ -345,7 +345,7 @@ JsonBeachhead.prototype.unmarshalContract = function(contract) {
   };
 };
 JsonBeachhead.prototype.dispatch = function(cx, json, replyTo) {
-  cx.log("dispatching " + json + " on " + this.name + " and will reply to " + replyTo);
+  cx.log("dispatching", json, "on", this.name, "and will reply to", replyTo);
   const jo = JSON.parse(json);
   const uow = this.factory.newContext();
   switch (jo.action) {
