@@ -90,11 +90,4 @@ public class TDAMethodGuardParser extends TDAMethodMessageParser implements TDAP
 			reduction(tok.location, "method-guard")
 		);
 	}
-	
-	@Override
-	public void scopeComplete(InputPosition location) {
-		if (firstGuardLoc != null) {
-			reduce(firstGuardLoc, "method-guard-list");
-		}
-	}
 }
