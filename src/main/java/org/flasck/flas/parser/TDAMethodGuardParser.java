@@ -3,6 +3,7 @@ package org.flasck.flas.parser;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.flasck.flas.blockForm.InputPosition;
 import org.flasck.flas.blocker.TDAParsingWithAction;
 import org.flasck.flas.errors.ErrorReporter;
 import org.flasck.flas.parsedForm.GuardedMessagesConsumer;
@@ -16,6 +17,7 @@ public class TDAMethodGuardParser extends TDAMethodMessageParser implements TDAP
 	private final GuardedMessagesConsumer consumer;
 	private boolean firstGuard = true;
 	private boolean seenDefault = false;
+	private InputPosition firstGuardLoc;
 
 	public TDAMethodGuardParser(ErrorReporter errors, MethodMessagesConsumer builder, LastOneOnlyNestedParser nestedParser, LocationTracker locTracker) {
 		super(errors, builder, nestedParser, locTracker, new BlockLocationTracker(errors, null));
@@ -44,6 +46,9 @@ public class TDAMethodGuardParser extends TDAMethodMessageParser implements TDAP
 	private TDAParsing parseGuard(Tokenizable toks) {
 		ExprToken tok = ExprToken.from(errors, toks);
 		updateLoc(tok.location);
+		if (firstGuardLoc == null) {
+			firstGuardLoc = tok.location;
+		}
 		if (!("|".equals(tok.text))) {
 			errors.message(tok.location, "guard expected");
 			return new IgnoreNestedParser(errors);
@@ -84,5 +89,12 @@ public class TDAMethodGuardParser extends TDAMethodMessageParser implements TDAP
 			new TDAMethodMessageParser(errors, seen.get(0), nestedParser, this, new BlockLocationTracker(errors, null)),
 			reduction(tok.location, "method-guard")
 		);
+	}
+	
+	@Override
+	public void scopeComplete(InputPosition location) {
+		if (firstGuardLoc != null) {
+			reduce(firstGuardLoc, "method-guard-list");
+		}
 	}
 }
