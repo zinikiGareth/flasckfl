@@ -372,6 +372,8 @@ JsonBeachhead.prototype.handleArg = function(ux, uow, o) {
     ux.string(o);
   else if (typeof o === "number")
     ux.number(o);
+  else if (typeof o === "boolean")
+    ux.boolean(o);
   else if (o._cycle) {
     ux.handleCycle(o._cycle);
   } else if (o._wireable) {
