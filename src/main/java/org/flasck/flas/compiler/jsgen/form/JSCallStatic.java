@@ -6,6 +6,7 @@ import org.flasck.jvm.J;
 import org.zinutils.bytecode.IExpr;
 import org.zinutils.bytecode.NewMethodDefiner;
 import org.zinutils.bytecode.mock.IndentWriter;
+import org.zinutils.exceptions.CantHappenException;
 
 public class JSCallStatic implements JSExpr {
 	private final NameOfThing meth;
@@ -34,6 +35,9 @@ public class JSCallStatic implements JSExpr {
 	public void generate(JVMCreationContext jvm) {
 		NewMethodDefiner md = jvm.method();
 		String name = meth.container().javaName();
+		if (name == null) {
+			throw new CantHappenException("package name cannot be null");
+		}
 		if ("FLBuiltin".equals(name))
 			name = J.FLEVAL;
 		IExpr expr = md.makeNew(J.CALLSTATIC, md.classConst(name), md.stringConst(meth.baseName()), md.intConst(nargs));
