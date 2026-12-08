@@ -363,6 +363,11 @@ public class Traverser implements RepositoryVisitor {
 	@Override
 	public void visitStructDefn(StructDefn s) {
 		visitor.visitStructDefn(s);
+		if (modules != null) {
+			for (TraverserModule m : modules) {
+				m.visitStructThingy(this, visitor, s);
+			}
+		}
 		for (StructField f : s.fields)
 			visitStructField(f);
 		leaveStructDefn(s);

@@ -47,7 +47,7 @@ public class GrammarNavigator {
 			OrChoice c = (OrChoice) top;
 			return c.getSequence(rule);
 		} else
-			throw new CantHappenException("the top eleement was not a SeqReduction but " + top.getClass());
+			throw new CantHappenException("the top element was not a SeqReduction or OrChoice but " + top.getClass());
 	}
 
 	@Override

@@ -127,10 +127,10 @@ public class SeqProduction implements TrackProduction {
 		return reduceAs.containsKey(rule);
 	}
 
-	public SeqReduction get(String name) {
-		if (!reduceAs.containsKey(name))
-			throw new CantHappenException("there is no reduction for " + name);
-		return reduceAs.get(name);
+	public SeqReduction get(String reductionName) {
+		if (!reduceAs.containsKey(reductionName))
+			throw new CantHappenException("there is no reduction for " + reductionName + " in " + name);
+		return reduceAs.get(reductionName);
 	}
 	
 	public TrackProduction indented() {

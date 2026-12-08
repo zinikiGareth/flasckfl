@@ -25,6 +25,7 @@ import org.flasck.flas.compiler.jsgen.form.JSArray;
 import org.flasck.flas.compiler.jsgen.form.JSArrayElt;
 import org.flasck.flas.compiler.jsgen.form.JSAssertion;
 import org.flasck.flas.compiler.jsgen.form.JSBind;
+import org.flasck.flas.compiler.jsgen.form.JSBox;
 import org.flasck.flas.compiler.jsgen.form.JSCallMethod;
 import org.flasck.flas.compiler.jsgen.form.JSCallStatic;
 import org.flasck.flas.compiler.jsgen.form.JSCancelExpectation;
@@ -160,7 +161,12 @@ public class JSBlock implements JSBlockCreator {
 	public JSExpr boundVar(String var) {
 		return new JSVar(var);
 	}
-	
+
+	@Override
+	public JSExpr box(JSExpr e) {
+		return new JSBox(e);
+	}
+
 	@Override
 	public JSExpr lambda(HandlerLambda hl) {
 		if (hl.patt instanceof TypedPattern)

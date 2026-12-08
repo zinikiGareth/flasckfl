@@ -40,6 +40,7 @@ public interface JSBlockCreator {
 	JSExpr pushFunction(String meth, FunctionName name, int argcount);
 	JSExpr pushConstructor(NameOfThing name, String clz);
 	JSExpr defineTupleMember(TupleMember e);
+	JSExpr box(JSExpr e);
 	void returnVoid();
 	void returnObject(JSExpr jsExpr);
 	void returnCompare(JSExpr lhs, JSExpr rhs);

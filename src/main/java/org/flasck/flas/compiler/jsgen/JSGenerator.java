@@ -134,6 +134,7 @@ public class JSGenerator extends LeafAdapter implements HSIVisitor, ResultAware,
 	private Set<UnitDataDeclaration> globalMocks = new HashSet<UnitDataDeclaration>();
 	private final List<JSExpr> explodingMocks = new ArrayList<>();
 	private JSClassCreator agentCreator;
+	private JSClassCreator structCreator;
 	private JSClassCreator templateCreator;
 	private AtomicInteger containerIdx;
 	private boolean currentContractIsHandler;
@@ -170,7 +171,7 @@ public class JSGenerator extends LeafAdapter implements HSIVisitor, ResultAware,
 
 	@Override
 	public void shareWith(SystemTestModule module) {
-		module.inject(jse, null, meth, state, block, runner);
+		module.inject(jse, structCreator, meth, state, block, runner);
 	}
 
 	@Override
@@ -262,6 +263,7 @@ public class JSGenerator extends LeafAdapter implements HSIVisitor, ResultAware,
 		ctr.implementsJava(J.ISDATA);
 		ctr.inheritsField(true, Access.PROTECTED, new PackageName(J.FIELDS_CONTAINER), "state");
 		ctr.wantsTypeName();
+		structCreator = ctr;
 		JSMethodCreator ctor = ctr.constructor();
 		JSVar cx = ctor.argument(J.FLEVALCONTEXT, "_cxt");
 		ctor.superArg(cx);
