@@ -173,7 +173,7 @@ public class Main {
 		StaticLoggerBinder.defaultLevel("org.ziniki.awstxstore", level);
 		StaticLoggerBinder.defaultLevel("GrammarChecker", level);
 
-		StaticLoggerBinder.defaultLevel("TestStages", level);
+		StaticLoggerBinder.defaultLevel("TestStages", Level.INFO);
 		StaticLoggerBinder.defaultLevel("CallTracker", level);
 		StaticLoggerBinder.defaultLevel("tdaserver", level);
 		StaticLoggerBinder.defaultLevel("org.glassfish.grizzly", level);
@@ -202,6 +202,7 @@ public class Main {
 		StaticLoggerBinder.defaultLevel("TxManagerThreading", level);
 		StaticLoggerBinder.defaultLevel("Security", level);
 		StaticLoggerBinder.defaultLevel("Uploader", level);
+		StaticLoggerBinder.defaultLevel("ZinikiRelDB", level);
 		
 		StaticLoggerBinder.defaultLevel("ErrorResult", level);
 
