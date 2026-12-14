@@ -298,7 +298,7 @@ public class TypeChecker extends LeafAdapter {
 	public static Template selectTemplateFromCollectionBasedOnOperatingType(ErrorReporter errors, InputPosition pos, Iterable<Template> allTemplates, Type forType) {
 		Template ret = null;
 		for (Template t : allTemplates) {
-			if (t.nestingChain() == null)
+			if (t.nestingChain() == null || t.nestingChain().isEmpty())
 				continue;
 			if (t.nestingChain().iterator().next().type().incorporates(pos, forType)) {
 				// TODO: check we can handle rest of chain

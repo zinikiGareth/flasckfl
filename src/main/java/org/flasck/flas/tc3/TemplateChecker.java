@@ -250,7 +250,7 @@ public class TemplateChecker extends LeafAdapter implements ResultAware {
 		if (etype instanceof StructDefn) {
 			Template which = TypeChecker.selectTemplateFromCollectionBasedOnOperatingType(errors, pos, allTemplates, etype);
 			if (which == null) {
-				errors.message(pos, "there is no compatible template for " + etype.signature());
+				errors.message(pos, "there is no template to render list member type " + etype.signature());
 			} else {
 				referencedTemplates.add(which.name().baseName());
 				mapping.put((StructDefn) etype, which);

@@ -85,6 +85,7 @@ import org.flasck.flas.repository.RepositoryEntry.ValidContexts;
 import org.flasck.flas.repository.RepositoryReader;
 import org.flasck.flas.repository.RepositoryVisitor;
 import org.flasck.flas.tc3.Apply;
+import org.flasck.flas.tc3.ErrorType;
 import org.flasck.flas.tc3.NamedType;
 import org.flasck.flas.tc3.PolyInstance;
 import org.flasck.flas.tc3.Primitive;
@@ -703,8 +704,10 @@ public class RepositoryResolver extends LeafAdapter implements Resolver, ModuleE
 					List<Type> bound = new ArrayList<>();
 					for (TypeReference tr : nu) {
 						visitTypeReference(tr, expectPolys, exprNargs);
-						if (mark.hasMoreNow())
+						if (mark.hasMoreNow()) {
+							ref.bind(new ErrorType());
 							return;
+						}
 						try {
 							Type arg = tr.defn();
 							if (arg == null)

@@ -21,6 +21,7 @@ public class TypeReference implements Expr {
 	private NamedType definition;
 	private Apply applyDefn;
 	private boolean dynamic;
+	private Type other;
 
 	public TypeReference(InputPosition location, String name, TypeReference... polys) {
 		this(location, name, Arrays.asList(polys));
@@ -62,6 +63,8 @@ public class TypeReference implements Expr {
 			definition = (NamedType) ty;
 		else if (ty instanceof Apply)
 			applyDefn = (Apply)ty;
+		else
+			other = ty;
 		return this;
 	}
 
@@ -72,6 +75,8 @@ public class TypeReference implements Expr {
 			return definition;
 		else if (applyDefn != null)
 			return applyDefn;
+		else if (other != null)
+			return other;
 		else
 			throw new NameNotFoundException("no type definition for " + name);
 	}
