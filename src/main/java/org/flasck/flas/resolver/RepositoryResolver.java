@@ -22,6 +22,7 @@ import org.flasck.flas.compiler.ModuleExtensible;
 import org.flasck.flas.compiler.modules.TraversalProcessor;
 import org.flasck.flas.errors.ErrorMark;
 import org.flasck.flas.errors.ErrorReporter;
+import org.flasck.flas.errors.NameNotFoundException;
 import org.flasck.flas.parsedForm.AccessRestrictions;
 import org.flasck.flas.parsedForm.AgentDefinition;
 import org.flasck.flas.parsedForm.AssignMessage;
@@ -704,15 +705,19 @@ public class RepositoryResolver extends LeafAdapter implements Resolver, ModuleE
 						visitTypeReference(tr, expectPolys, exprNargs);
 						if (mark.hasMoreNow())
 							return;
-						Type arg = tr.defn();
-						if (arg == null)
-							throw new CantHappenException("have null type in resolved reference");
-						if (tn.equals("Crobag") && !TypeHelpers.isEntity(arg)) {
-							if (arg != null)
-								errors.message(tr.location(), "a Crobag can only contain entities, not " + arg.signature());
-							return;
+						try {
+							Type arg = tr.defn();
+							if (arg == null)
+								throw new CantHappenException("have null type in resolved reference");
+							if (tn.equals("Crobag") && !TypeHelpers.isEntity(arg)) {
+								if (arg != null)
+									errors.message(tr.location(), "a Crobag can only contain entities, not " + arg.signature());
+								return;
+							}
+							bound.add(arg);
+						} catch (NameNotFoundException ex) {
+							errors.message(tr.location(), ex.getMessage());
 						}
-						bound.add(arg);
 					}
 					// it needs to bind to a polyinstance
 					ref.bind(new PolyInstance(ref.location(), (NamedType) defn, bound));
@@ -740,7 +745,11 @@ public class RepositoryResolver extends LeafAdapter implements Resolver, ModuleE
 		Tuple tt = new Tuple(ref.location(), ref.members.size());
 		for (TypeReference k : ref.members) {
 			visitTypeReference(k, expectPolys, exprNargs);
-			boundTo.add(k.defn());
+			try {
+				boundTo.add(k.defn());
+			} catch (NameNotFoundException ex) {
+				errors.message(k.location(), ex.getMessage());
+			}
 		}
 		ref.bind(new PolyInstance(ref.location(), tt, boundTo));
 	}

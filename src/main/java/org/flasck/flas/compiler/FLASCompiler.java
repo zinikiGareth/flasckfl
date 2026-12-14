@@ -491,7 +491,7 @@ public class FLASCompiler implements CompileUnit {
 		FlimWriter writer = null;
 		List<String> process = new ArrayList<>();
 		if (config.flimdir() != null) {
-			writer = new FlimWriter(repository, config.flimdir());
+			writer = new FlimWriter(errors, repository, config.flimdir());
 			for (PackageSources f : packages) {
 				String pn = f.getPackageName();
 				process.add(pn);
@@ -511,7 +511,7 @@ public class FLASCompiler implements CompileUnit {
 				}
 			}
 		} else if (uploader != null) {
-			writer = new FlimWriter(repository, uploader);
+			writer = new FlimWriter(errors, repository, uploader);
 			for (PackageSources p : packages)
 				process.add(p.getPackageName());
 		}

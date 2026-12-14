@@ -11,6 +11,8 @@ import org.flasck.flas.commonBase.names.NameOfThing;
 import org.flasck.flas.commonBase.names.PackageName;
 import org.flasck.flas.compiler.ModuleExtensible;
 import org.flasck.flas.compiler.modules.TraversalProcessor;
+import org.flasck.flas.errors.ErrorReporter;
+import org.flasck.flas.errors.NameNotFoundException;
 import org.flasck.flas.parsedForm.ContractDecl;
 import org.flasck.flas.parsedForm.ContractMethodDecl;
 import org.flasck.flas.parsedForm.FunctionDefinition;
@@ -40,6 +42,7 @@ import org.zinutils.exceptions.HaventConsideredThisException;
 import org.zinutils.exceptions.NotImplementedException;
 
 public class FlimVisitor extends LeafAdapter implements ModuleExtensible {
+	private final ErrorReporter errors;
 	private final PackageName pkg;
 	private final IndentWriter iw;
 	private IndentWriter sfw;
@@ -49,7 +52,8 @@ public class FlimVisitor extends LeafAdapter implements ModuleExtensible {
 	private boolean inctor;
 	private final Iterable<TraversalProcessor> modules;
 
-	public FlimVisitor(PackageName pkgName, IndentWriter iw) {
+	public FlimVisitor(ErrorReporter errors, PackageName pkgName, IndentWriter iw) {
+		this.errors = errors;
 		this.modules = ServiceLoader.load(TraversalProcessor.class);
 		this.pkg = pkgName;
 		this.iw = iw;
@@ -61,10 +65,14 @@ public class FlimVisitor extends LeafAdapter implements ModuleExtensible {
 	
 	@Override
 	public void visitTypeReference(TypeReference var, boolean expectPolys, int exprNargs) {
-		if (var.defn() instanceof NamedType)
-			reference((RepositoryEntry)var.namedDefn());
-		else
-			showType(iw, var.defn());
+		try {
+			if (var.defn() instanceof NamedType)
+				reference((RepositoryEntry)var.namedDefn());
+			else
+				showType(iw, var.defn());
+		} catch (NameNotFoundException ex) {
+			errors.message(var.location(), ex.getMessage());
+		}
 	}
 	
 	@Override

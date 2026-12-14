@@ -1,2 +1,11 @@
 nometadata.f  2.9:    template  _ not-there
                           there is no web template defined for not-there
+notypeinlist  9.0:     _ List[Toffee] toffees
+                          no type definition for List
+notypeinlist  9.5:    List[ _ Toffee] toffees
+                          cannot resolve 'Toffee'
+notypeinlist 11.9:    template  _ index
+                          there is no web template defined for index
+notypeinlist 16.12:   toffees <- [ _ Toffee "hi"]
+                          cannot resolve 'Toffee'
+                          

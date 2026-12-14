@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.flasck.flas.blockForm.InputPosition;
 import org.flasck.flas.commonBase.Expr;
+import org.flasck.flas.errors.NameNotFoundException;
 import org.flasck.flas.repository.RepositoryReader;
 import org.flasck.flas.tc3.Apply;
 import org.flasck.flas.tc3.NamedType;
@@ -64,7 +65,7 @@ public class TypeReference implements Expr {
 		return this;
 	}
 
-	public Type defn() {
+	public Type defn() throws NameNotFoundException {
 		if (dynamic)
 			throw new CantHappenException("you need to access dynamic type references with resolveType");
 		if (definition != null)
@@ -72,7 +73,7 @@ public class TypeReference implements Expr {
 		else if (applyDefn != null)
 			return applyDefn;
 		else
-			throw new CantHappenException("no type definition");
+			throw new NameNotFoundException("no type definition for " + name);
 	}
 	
 	public NamedType namedDefn() {

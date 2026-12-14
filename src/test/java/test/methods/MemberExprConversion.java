@@ -120,8 +120,8 @@ public class MemberExprConversion {
 	public void dotOperatorCanHandleStruct() {
 		UnresolvedVar from = new UnresolvedVar(pos, "from");
 		TypeReference tr = new TypeReference(pos, "StructDefn");
-		StructDefn sd = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(pkg, "StructDefn"), true, new ArrayList<>());
-		StructField sf = new StructField(pos, pos, sd, true, true, LoadBuiltins.stringTR, "fred", null);
+		StructDefn sd = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(pkg, "StructDefn"), true, new ArrayList<>());
+		StructField sf = new StructField(null, pos, pos, sd, true, true, LoadBuiltins.stringTR, "fred", null);
 		sf.fullName(new VarName(pos, sd.name(), "fred"));
 		sd.addField(sf);
 		tr.bind(sd);

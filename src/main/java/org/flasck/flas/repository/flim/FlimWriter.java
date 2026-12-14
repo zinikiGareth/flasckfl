@@ -8,6 +8,7 @@ import java.util.Set;
 
 import org.flasck.flas.commonBase.names.PackageName;
 import org.flasck.flas.compiler.jsgen.packaging.JSUploader;
+import org.flasck.flas.errors.ErrorReporter;
 import org.flasck.flas.repository.Repository;
 import org.flasck.flas.repository.Traverser;
 import org.flasck.jvm.ziniki.FileContentObject;
@@ -16,17 +17,20 @@ import org.zinutils.exceptions.WrappedException;
 import org.zinutils.utils.FileUtils;
 
 public class FlimWriter {
+	private final ErrorReporter errors;
 	private final Repository repository;
 	private final File flimdir;
 	private final JSUploader uploader;
 
-	public FlimWriter(Repository repository, File flimdir) {
+	public FlimWriter(ErrorReporter errors, Repository repository, File flimdir) {
+		this.errors = errors;
 		this.repository = repository;
 		this.flimdir = flimdir;
 		this.uploader = null;
 	}
 
-	public FlimWriter(Repository repository, JSUploader uploader) {
+	public FlimWriter(ErrorReporter errors, Repository repository, JSUploader uploader) {
+		this.errors = errors;
 		try {
 			this.repository = repository;
 			this.flimdir = Files.createTempDirectory("flimdir").toFile();
@@ -48,7 +52,7 @@ public class FlimWriter {
 				pkgName = new PackageName(false);
 			else
 				pkgName = new PackageName(pkg);
-			FlimVisitor vizier = new FlimVisitor(pkgName, iw);
+			FlimVisitor vizier = new FlimVisitor(errors, pkgName, iw);
 			new Traverser(vizier).forPackage(pkgName).withObjectMethods().doTraversal(repository);
 			for (String s : vizier.referencedPackages())
 				iw.println("usespackage " + s);

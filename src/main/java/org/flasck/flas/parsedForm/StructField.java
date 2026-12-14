@@ -8,6 +8,8 @@ import org.flasck.flas.commonBase.Expr;
 import org.flasck.flas.commonBase.Locatable;
 import org.flasck.flas.commonBase.names.FunctionName;
 import org.flasck.flas.commonBase.names.VarName;
+import org.flasck.flas.errors.ErrorReporter;
+import org.flasck.flas.errors.NameNotFoundException;
 import org.flasck.flas.repository.RepositoryEntry;
 import org.flasck.flas.tc3.Type;
 
@@ -18,6 +20,7 @@ public class StructField implements Locatable, RepositoryEntry, FieldAccessor {
 			return o1.name.compareTo(o2.name);
 		}
 	};
+	private final ErrorReporter errors;
 	public final InputPosition loc;
 	public final InputPosition assOp;
 	public final FieldsHolder container;
@@ -28,11 +31,12 @@ public class StructField implements Locatable, RepositoryEntry, FieldAccessor {
 	public final Expr init;
 	private VarName myName;
 
-	public StructField(InputPosition loc, FieldsHolder container, boolean accessor, boolean generate, TypeReference type, String name) {
-		this(loc, null, container, accessor, generate, type, name, null);
+	public StructField(ErrorReporter errors, InputPosition loc, FieldsHolder container, boolean accessor, boolean generate, TypeReference type, String name) {
+		this(errors, loc, null, container, accessor, generate, type, name, null);
 	}
 
-	public StructField(InputPosition loc, InputPosition assOp, FieldsHolder container, boolean accessor, boolean generate, TypeReference type, String name, Expr init) {
+	public StructField(ErrorReporter errors, InputPosition loc, InputPosition assOp, FieldsHolder container, boolean accessor, boolean generate, TypeReference type, String name, Expr init) {
+		this.errors = errors;
 		this.loc = loc;
 		this.assOp = assOp;
 		this.container = container;
@@ -50,7 +54,12 @@ public class StructField implements Locatable, RepositoryEntry, FieldAccessor {
 
 	@Override
 	public Type type() {
-		return type.defn();
+		try {
+			return type.defn();
+		} catch (NameNotFoundException ex) {
+			errors.message(type.location(), ex.getMessage());
+			return null;
+		}
 	}
 
 	@Override

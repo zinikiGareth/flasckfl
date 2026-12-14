@@ -63,7 +63,7 @@ public class TDAStructFieldParser implements TDAParsing {
 			errors.logReduction("struct-field-no-initialization", startLine, toks.realinfo());
 			if (locTracker != null)
 				locTracker.updateLoc(startLine);
-			builder.addField(new StructField(field.location, builder.holder(), createAsAccessors, true, type, field.text));
+			builder.addField(new StructField(errors, field.location, builder.holder(), createAsAccessors, true, type, field.text));
 			ret.noNest(errors);
 		} else {
 			if (fieldsType == FieldsType.ENVELOPE) {
@@ -86,7 +86,7 @@ public class TDAStructFieldParser implements TDAParsing {
 						locTracker.updateLoc(startLine);
 					errors.logReduction("struct-initializer", arrow.location, toks.realinfo());
 					errors.logReduction("struct-field-with-initialization", startLine, arrow.location);
-					builder.addField(new StructField(field.location, arrow.location, builder.holder(), createAsAccessors, true, ft, field.text, expr));
+					builder.addField(new StructField(errors, field.location, arrow.location, builder.holder(), createAsAccessors, true, ft, field.text, expr));
 				}
 			}).tryParsing(toks);
 			if (toks.hasMoreContent(errors))

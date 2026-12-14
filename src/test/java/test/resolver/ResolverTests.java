@@ -85,8 +85,8 @@ public class ResolverTests {
 	private final TypeBinder vy = new FunctionDefinition(nameY, 0, null);
 	private final FunctionName namePlPl = FunctionName.function(pos, null, "++");
 	private final FunctionDefinition op = new FunctionDefinition(namePlPl, 2, null);
-	private final StructDefn type = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(pkg, "Hello"), true, new ArrayList<>());
-	private final StructDefn number = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(LoadBuiltins.builtinPkg, "Number"), true, new ArrayList<>());
+	private final StructDefn type = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(pkg, "Hello"), true, new ArrayList<>());
+	private final StructDefn number = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(LoadBuiltins.builtinPkg, "Number"), true, new ArrayList<>());
 	private final ContractDecl cd = new ContractDecl(pos, pos, ContractType.CONTRACT, new SolidName(pkg, "AContract"));
 	private final ContractMethodDecl cmd = new ContractMethodDecl(pos, pos, pos, true, FunctionName.contractMethod(pos, cd.name(), "d"), new ArrayList<>(), null);
 	private final ContractMethodDecl cmu = new ContractMethodDecl(pos, pos, pos, true, FunctionName.contractMethod(pos, cd.name(), "u"), new ArrayList<>(), null);
@@ -265,8 +265,8 @@ public class ResolverTests {
 			oneOf(rr).get("String"); will(returnValue(LoadBuiltins.string));
 		}});
 		SolidName str = new SolidName(pkg, "MyStruct");
-		StructDefn s = new StructDefn(pos, pos, FieldsType.STRUCT, str, true, new ArrayList<>());
-		StructField fld = new StructField(pos, s, false, true, LoadBuiltins.stringTR, "fld");
+		StructDefn s = new StructDefn(null, pos, pos, FieldsType.STRUCT, str, true, new ArrayList<>());
+		StructField fld = new StructField(null, pos, s, false, true, LoadBuiltins.stringTR, "fld");
 		s.addField(fld);
 
 		Resolver r = new RepositoryResolver(errors, rr);
@@ -285,8 +285,8 @@ public class ResolverTests {
 		TypeReference pv = new TypeReference(pos, "A");
 		pv.bind(pa);
 		SolidName str = new SolidName(pkg, "MyStruct");
-		StructDefn s = new StructDefn(pos, pos, FieldsType.STRUCT, str, true, Arrays.asList(pa));
-		StructField fld = new StructField(pos, s, false, true , pv, "fld");
+		StructDefn s = new StructDefn(null, pos, pos, FieldsType.STRUCT, str, true, Arrays.asList(pa));
+		StructField fld = new StructField(null, pos, s, false, true , pv, "fld");
 		s.addField(fld);
 
 		Resolver r = new RepositoryResolver(errors, rr);
@@ -298,7 +298,7 @@ public class ResolverTests {
 
 	@Test
 	public void weCanResolveATupleInAPolyField() {
-		StructDefn listType = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(LoadBuiltins.builtinPkg, "List"), true, Arrays.asList(new PolyType(pos, new SolidName(poly, "A"))));
+		StructDefn listType = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(LoadBuiltins.builtinPkg, "List"), true, Arrays.asList(new PolyType(pos, new SolidName(poly, "A"))));
 		Primitive strType = new Primitive(pos, "String");
 		Primitive nbrType = new Primitive(pos, "Number");
 		context.checking(new Expectations() {{
@@ -315,8 +315,8 @@ public class ResolverTests {
 		}});
 		TupleTypeReference pv = new TupleTypeReference(pos, new TypeReference(pos, "String"), new TypeReference(pos, "Number"));
 		SolidName str = new SolidName(pkg, "MyStruct");
-		StructDefn s = new StructDefn(pos, pos, FieldsType.STRUCT, str, true, null);
-		StructField fld = new StructField(pos, s, false, true, new TypeReference(pos, "List", pv), "fld");
+		StructDefn s = new StructDefn(null, pos, pos, FieldsType.STRUCT, str, true, null);
+		StructField fld = new StructField(null, pos, s, false, true, new TypeReference(pos, "List", pv), "fld");
 		s.addField(fld);
 
 		Resolver r = new RepositoryResolver(errors, rr);
@@ -349,8 +349,8 @@ public class ResolverTests {
 		}});
 		FunctionTypeReference ft = new FunctionTypeReference(pos, new TypeReference(pos, "String"), new TypeReference(pos, "Number"));
 		SolidName str = new SolidName(pkg, "MyStruct");
-		StructDefn s = new StructDefn(pos, pos, FieldsType.STRUCT, str, true, null);
-		StructField fld = new StructField(pos, s, false, true, ft, "fld");
+		StructDefn s = new StructDefn(null, pos, pos, FieldsType.STRUCT, str, true, null);
+		StructField fld = new StructField(null, pos, s, false, true, ft, "fld");
 		s.addField(fld);
 
 		Resolver r = new RepositoryResolver(errors, rr);
@@ -375,7 +375,7 @@ public class ResolverTests {
 		SolidName str = new SolidName(pkg, "MyObject");
 		ObjectDefn od = new ObjectDefn(pos, pos, str, true, Arrays.asList(pa));
 		StateDefinition sd = new StateDefinition(pos);
-		StructField fld = new StructField(pos, sd, false, true , pv, "fld");
+		StructField fld = new StructField(null, pos, sd, false, true , pv, "fld");
 		sd.addField(fld);
 		od.defineState(sd);
 
@@ -453,7 +453,7 @@ public class ResolverTests {
 		SolidName obj = new SolidName(pkg, "MyObject");
 		ObjectDefn s = new ObjectDefn(pos, pos, obj, true, new ArrayList<>());
 		StateDefinition state = new StateDefinition(pos);
-		StructField fld = new StructField(pos, state, false, true, LoadBuiltins.stringTR, "fld");
+		StructField fld = new StructField(null, pos, state, false, true, LoadBuiltins.stringTR, "fld");
 		state.addField(fld);
 		s.defineState(state);
 		FunctionDefinition acorFn = new FunctionDefinition(FunctionName.function(pos, obj, "acor"), 2, null);

@@ -102,7 +102,7 @@ public class TraversalTests {
 
 	@Test
 	public void traverseStructDefn() {
-		StructDefn s = new StructDefn(pos, FieldsType.STRUCT, "foo.bar", "MyStruct", true);
+		StructDefn s = new StructDefn(null, pos, FieldsType.STRUCT, "foo.bar", "MyStruct", true);
 		r.addEntry(errors, s.name(), s);
 		context.checking(new Expectations() {{
 			oneOf(v).visitStructDefn(s);
@@ -114,9 +114,9 @@ public class TraversalTests {
 
 	@Test
 	public void traverseStructDefnWithFieldVisitsTheField() {
-		StructDefn s = new StructDefn(pos, FieldsType.STRUCT, "foo.bar", "MyStruct", true);
+		StructDefn s = new StructDefn(null, pos, FieldsType.STRUCT, "foo.bar", "MyStruct", true);
 		TypeReference tr = new TypeReference(pos, "X", new ArrayList<>());
-		StructField sf = new StructField(pos, s, false, true, tr, "x");
+		StructField sf = new StructField(null, pos, s, false, true, tr, "x");
 		s.addField(sf);
 		sf.fullName(new VarName(sf.loc,s.name, sf.name));
 		r.addEntry(errors, s.name(), s);
@@ -134,9 +134,9 @@ public class TraversalTests {
 
 	@Test
 	public void traverseStructDefnWithFieldAccessorVisitsTheFieldAsAnAccessor() {
-		StructDefn s = new StructDefn(pos, FieldsType.STRUCT, "foo.bar", "MyStruct", true);
+		StructDefn s = new StructDefn(null, pos, FieldsType.STRUCT, "foo.bar", "MyStruct", true);
 		TypeReference tr = new TypeReference(pos, "X", new ArrayList<>());
-		StructField sf = new StructField(pos, s, true, true, tr, "x");
+		StructField sf = new StructField(null, pos, s, true, true, tr, "x");
 		s.addField(sf);
 		sf.fullName(new VarName(sf.loc,s.name, sf.name));
 		r.addEntry(errors, s.name(), s);
@@ -157,7 +157,7 @@ public class TraversalTests {
 	@Test
 	public void traverserDoesNotVisitPolyTypes() {
 		PolyType pa = new PolyType(pos, new SolidName(poly, "A"));
-		StructDefn s = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(pkg, "MyStruct"), true, Arrays.asList(pa));
+		StructDefn s = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(pkg, "MyStruct"), true, Arrays.asList(pa));
 		r.newStruct(errors, s);
 		context.checking(new Expectations() {{
 			oneOf(v).visitStructDefn(s);
@@ -183,7 +183,7 @@ public class TraversalTests {
 	public void traverseObjectDefnWithFieldsVisitsTheState() {
 		ObjectDefn s = new ObjectDefn(pos, pos, new SolidName(pkg, "MyObject"), true, new ArrayList<>());
 		StateDefinition sd = new StateDefinition(pos);
-		StructField sf = new StructField(pos, sd, false, true, LoadBuiltins.stringTR, "s");
+		StructField sf = new StructField(null, pos, sd, false, true, LoadBuiltins.stringTR, "s");
 		sd.addField(sf);
 		s.defineState(sd);
 		r.addEntry(errors, s.name(), s);
@@ -205,7 +205,7 @@ public class TraversalTests {
 		ObjectDefn s = new ObjectDefn(pos, pos, new SolidName(pkg, "MyObject"), true, new ArrayList<>());
 		StateDefinition sd = new StateDefinition(pos);
 		StringLiteral sl = new StringLiteral(pos, "hello");
-		StructField sf = new StructField(pos, pos, sd, false, true, LoadBuiltins.stringTR, "s", sl);
+		StructField sf = new StructField(null, pos, pos, sd, false, true, LoadBuiltins.stringTR, "s", sl);
 		sd.addField(sf);
 		s.defineState(sd);
 		r.addEntry(errors, s.name(), s);
@@ -258,7 +258,7 @@ public class TraversalTests {
 		AgentDefinition s = new AgentDefinition(pos, pos, new CardName(pkg, "AnAgent"));
 		StateDefinition sd = new StateDefinition(pos);
 		StringLiteral sl = new StringLiteral(pos, "hello");
-		StructField sf = new StructField(pos, pos, s, false, true, LoadBuiltins.stringTR, "s", sl);
+		StructField sf = new StructField(null, pos, pos, s, false, true, LoadBuiltins.stringTR, "s", sl);
 		sd.addField(sf);
 		s.defineState(sd);
 		r.addEntry(errors, s.name(), s);

@@ -593,7 +593,7 @@ public class Repository implements TopLevelDefinitionConsumer, RepositoryReader 
 				logger.info("... not there");
 			}
 		}
-		logger.warn("could not find " + baseName + " in " + webs.htmls());
+		logger.info("could not find " + baseName + " in " + webs.htmls());
 		return null;
 	}
 

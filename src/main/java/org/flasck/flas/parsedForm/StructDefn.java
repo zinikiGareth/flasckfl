@@ -10,25 +10,28 @@ import org.flasck.flas.commonBase.AsString;
 import org.flasck.flas.commonBase.Locatable;
 import org.flasck.flas.commonBase.names.PackageName;
 import org.flasck.flas.commonBase.names.SolidName;
+import org.flasck.flas.errors.ErrorReporter;
+import org.flasck.flas.errors.NameNotFoundException;
 import org.flasck.flas.repository.RepositoryEntry;
 import org.flasck.flas.tc3.NamedType;
 import org.flasck.flas.tc3.Type;
 import org.flasck.flas.tc3.UnifiableType;
 
 public class StructDefn extends FieldsDefn implements AsString, Locatable, RepositoryEntry, WithTypeSignature, NamedType, AccessorHolder, FieldsHolder {
+	protected final ErrorReporter errors;
 	public final List<StructField> ctorfields = new ArrayList<StructField>();
 
-
 	// for tests
-	public StructDefn(InputPosition location, FieldsDefn.FieldsType type, String pkg, String tn, boolean generate, PolyType... polys) {
-		this(null, location, type, new SolidName(pkg == null ? null : new PackageName(pkg), tn), generate, Arrays.asList(polys));
+	public StructDefn(ErrorReporter errors, InputPosition location, FieldsDefn.FieldsType type, String pkg, String tn, boolean generate, PolyType... polys) {
+		this(errors, null, location, type, new SolidName(pkg == null ? null : new PackageName(pkg), tn), generate, Arrays.asList(polys));
 	}
 	
 	// The real constructor
-	public StructDefn(InputPosition kw, InputPosition location, FieldsDefn.FieldsType structType, SolidName tn, boolean generate, List<PolyType> polys) {
+	public StructDefn(ErrorReporter errors, InputPosition kw, InputPosition location, FieldsDefn.FieldsType structType, SolidName tn, boolean generate, List<PolyType> polys) {
 		super(kw, location, structType, tn, generate, polys);
+		this.errors = errors;
 		if (structType.equals(FieldsDefn.FieldsType.ENTITY))
-			this.fields.add(new StructField(location, this, true, true, new TypeReference(location, "Id"), "id"));
+			this.fields.add(new StructField(errors, location, this, true, true, new TypeReference(location, "Id"), "id"));
 	}
 
 	public SolidName name() {
@@ -51,7 +54,13 @@ public class StructDefn extends FieldsDefn implements AsString, Locatable, Repos
 	public Type get(int pos) {
 		if (pos == argCount())
 			return this;
-		return (Type)ctorfields.get(pos).type.defn();
+		TypeReference ty = ctorfields.get(pos).type;
+		try {
+			return (Type)ty.defn();
+		} catch (NameNotFoundException ex) {
+			errors.message(ty.location(), ex.getMessage());
+			return null;
+		}
 	}
 
 	@Override

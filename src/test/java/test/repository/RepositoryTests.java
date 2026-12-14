@@ -256,7 +256,7 @@ public class RepositoryTests {
 	@Test
 	public void canAddAStructDefnToTheRepository() {
 		Repository r = new Repository();
-		StructDefn sd = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(pkg, "StructName"), true, new ArrayList<>());
+		StructDefn sd = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(pkg, "StructName"), true, new ArrayList<>());
 		r.newStruct(errors, sd);
 		assertEquals(sd, r.get("test.repo.StructName"));
 	}
@@ -266,7 +266,7 @@ public class RepositoryTests {
 		Repository r = new Repository();
 		SolidName sn = new SolidName(pkg, "StructName");
 		PolyType pa = new PolyType(pos, new SolidName(sn, "A"));
-		StructDefn sd = new StructDefn(pos, pos, FieldsType.STRUCT, sn, true, Arrays.asList(pa));
+		StructDefn sd = new StructDefn(null, pos, pos, FieldsType.STRUCT, sn, true, Arrays.asList(pa));
 		r.newStruct(errors, sd);
 		assertEquals(pa, r.get("test.repo.StructName.A"));
 	}
@@ -290,7 +290,7 @@ public class RepositoryTests {
 	@Test
 	public void canAddADealDefnToTheRepository() { // it's just a struct
 		Repository r = new Repository();
-		StructDefn sd = new StructDefn(pos, pos, FieldsType.DEAL, new SolidName(pkg, "MyDeal"), true, new ArrayList<>());
+		StructDefn sd = new StructDefn(null, pos, pos, FieldsType.DEAL, new SolidName(pkg, "MyDeal"), true, new ArrayList<>());
 		r.newStruct(errors, sd);
 		assertEquals(sd, r.get("test.repo.MyDeal"));
 	}
@@ -298,10 +298,10 @@ public class RepositoryTests {
 	@Test
 	public void structFieldsAreGivenNamesAndAddedToTheRepo() {
 		Repository r = new Repository();
-		StructDefn sd = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(pkg, "TheStruct"), true, new ArrayList<>());
+		StructDefn sd = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(pkg, "TheStruct"), true, new ArrayList<>());
 		ConsumeStructFields csf = new ConsumeStructFields(errors, r, new SimpleVarNamer(sd.name()), sd);
 		r.newStruct(errors, sd);
-		final StructField sf = new StructField(pos, sd, true, true, new TypeReference(pos, "A"), "x");
+		final StructField sf = new StructField(null, pos, sd, true, true, new TypeReference(pos, "A"), "x");
 		csf.addField(sf);
 		assertEquals("test.repo.TheStruct.x", sf.name().uniqueName());
 		assertEquals(sf, r.get("test.repo.TheStruct.x"));

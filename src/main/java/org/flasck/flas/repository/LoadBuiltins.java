@@ -53,9 +53,9 @@ public class LoadBuiltins {
 	}
 
 	//   -> error
-	public static final StructDefn error = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Error"), false, new ArrayList<>());
+	public static final StructDefn error = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Error"), false, new ArrayList<>());
 	static {
-		error.addField(new StructField(pos, error, true, true, stringTR, "message"));
+		error.addField(new StructField(null, pos, error, true, true, stringTR, "message"));
 	}
 
 	//   -> any
@@ -147,7 +147,7 @@ public class LoadBuiltins {
 
 	//   -> False
 	public static final TypeReference falseTR = new TypeReference(pos, "False");
-	public static final StructDefn falseT = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "False"), false, new ArrayList<>());
+	public static final StructDefn falseT = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "False"), false, new ArrayList<>());
 	static {
 		falseTR.bind(falseT);
 		bool.addCase(falseTR);
@@ -155,7 +155,7 @@ public class LoadBuiltins {
 
 	//   -> True
 	public static final TypeReference trueTR = new TypeReference(pos, "True"); 
-	public static final StructDefn trueT = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "True"), false, new ArrayList<>());
+	public static final StructDefn trueT = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "True"), false, new ArrayList<>());
 	static {
 		trueTR.bind(trueT);
 		bool.addCase(trueTR);
@@ -173,7 +173,7 @@ public class LoadBuiltins {
 	}
 
 	//   -> Nil
-	public static final StructDefn nil = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Nil"), false, new ArrayList<>());
+	public static final StructDefn nil = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Nil"), false, new ArrayList<>());
 	public static final TypeReference nilTR = new TypeReference(pos, "Nil");
 	static {
 		nilTR.bind(nil);
@@ -182,20 +182,20 @@ public class LoadBuiltins {
 	
 	//   -> Cons
 	private static TypeReference consATR_A = new TypeReference(pos, "A");
-	public static final StructDefn cons = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Cons"), false, new ArrayList<>());
+	public static final StructDefn cons = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Cons"), false, new ArrayList<>());
 	public static final TypeReference consATR = new TypeReference(pos, "Cons", consATR_A);
 	static {
 		consATR.bind(cons);
 		PolyType cta = new PolyType(pos, new SolidName(cons.name(), "A"));
 		cons.polys().add(cta);
 		consATR_A.bind(cta);
-		StructField head = new StructField(pos, cons, true, true, consATR_A, "head");
+		StructField head = new StructField(null, pos, cons, true, true, consATR_A, "head");
 		head.fullName(new VarName(pos, cons.name(), "head"));
 		cons.addField(head);
 		PolyInstance pil = new PolyInstance(pos, list, Arrays.asList(cta));
 		TypeReference piltr = new TypeReference(pos, "List", consATR_A);
 		piltr.bind(pil);
-		StructField tail = new StructField(pos, cons, true, true, piltr, "tail");
+		StructField tail = new StructField(null, pos, cons, true, true, piltr, "tail");
 		tail.fullName(new VarName(pos, cons.name(), "tail"));
 		cons.addField(tail);
 		TypeReference lc = new TypeReference(pos, "Cons", listATR_A);
@@ -217,13 +217,13 @@ public class LoadBuiltins {
 	}
 
 	//   -> AssignItem (is similar to Cons but can be used in assignments in methods)
-	public static final StructDefn assignItem = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "AssignItem"), false, new ArrayList<>());
+	public static final StructDefn assignItem = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "AssignItem"), false, new ArrayList<>());
 	static {
 		TypeReference aitr = new TypeReference(pos, "A");
 		PolyType aip = new PolyType(pos, new SolidName(assignItem.name(), "A"));
 		aitr.bind(aip);
 		assignItem.polys().add(aip);
-		StructField aihead = new StructField(pos, assignItem, true, true, aitr, "head");
+		StructField aihead = new StructField(null, pos, assignItem, true, true, aitr, "head");
 		aihead.fullName(new VarName(pos, assignItem.name(), "head"));
 		assignItem.addField(aihead);
 	}
@@ -232,13 +232,13 @@ public class LoadBuiltins {
 
 	//   -> Hash
 	public static final TypeReference hashTR = new TypeReference(pos, "Hash");
-	public static final StructDefn hash = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Hash"), false, new ArrayList<>());
+	public static final StructDefn hash = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Hash"), false, new ArrayList<>());
 	static {
 		hashTR.bind(hash);
 	}
 	
 	//   -> HashPair (each element of a hash is a hash pair, but this is internal, the result of the : operator)
-	public static final StructDefn hashPairType = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "_HashPair"), false, new ArrayList<>());
+	public static final StructDefn hashPairType = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "_HashPair"), false, new ArrayList<>());
 
 
 	/*  Messages */
@@ -262,46 +262,46 @@ public class LoadBuiltins {
 
 	//   -> Debug
 	public static final TypeReference debugTR = new TypeReference(pos, "Debug");
-	public static final StructDefn debug = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Debug"), false, new ArrayList<>());
+	public static final StructDefn debug = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Debug"), false, new ArrayList<>());
 	static {
 		debugTR.bind(debug);
-		debug.addField(new StructField(pos, debug, true, true, stringTR, "message"));
+		debug.addField(new StructField(null, pos, debug, true, true, stringTR, "message"));
 		message.addCase(debugTR);
 	}
 	
 	//   -> Send
 	public static final TypeReference sendTR = new TypeReference(pos, "Send");
-	public static final StructDefn send = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Send"), false, new ArrayList<>());
+	public static final StructDefn send = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Send"), false, new ArrayList<>());
 	static {
 		sendTR.bind(send);
-		send.addField(new StructField(pos, send, false, true, contractTR, "sendto"));
-		send.addField(new StructField(pos, send, false, true, stringTR, "meth"));
-		send.addField(new StructField(pos, send, false, true, listAnyTR, "args"));
+		send.addField(new StructField(null, pos, send, false, true, contractTR, "sendto"));
+		send.addField(new StructField(null, pos, send, false, true, stringTR, "meth"));
+		send.addField(new StructField(null, pos, send, false, true, listAnyTR, "args"));
 		message.addCase(sendTR);
 	}
 	
 	//   -> Assign
 	public static final TypeReference assignTR = new TypeReference(pos, "Assign");
-	public static final StructDefn assign = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Assign"), false, new ArrayList<>());
+	public static final StructDefn assign = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Assign"), false, new ArrayList<>());
 	static {
 		assignTR.bind(assign);
-		assign.addField(new StructField(pos, assign, false, true, anyTR, "on"));
-		assign.addField(new StructField(pos, assign, false, true, stringTR, "fld"));
-		assign.addField(new StructField(pos, assign, false, true, anyTR, "value"));
+		assign.addField(new StructField(null, pos, assign, false, true, anyTR, "on"));
+		assign.addField(new StructField(null, pos, assign, false, true, stringTR, "fld"));
+		assign.addField(new StructField(null, pos, assign, false, true, anyTR, "value"));
 		message.addCase(assignTR);
 	}
 	
 	//   -> AssignCons (this and assignitem seem somewhat duplicative)
-	public static final StructDefn assignCons = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "AssignCons"), false, new ArrayList<>());
+	public static final StructDefn assignCons = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "AssignCons"), false, new ArrayList<>());
 	static {
-		assignCons.addField(new StructField(pos, assignCons, false, true, anyTR, "on"));
-		assignCons.addField(new StructField(pos, assignCons, false, true, anyTR, "value"));
+		assignCons.addField(new StructField(null, pos, assignCons, false, true, anyTR, "on"));
+		assignCons.addField(new StructField(null, pos, assignCons, false, true, anyTR, "value"));
 		// why is this not added to message?
 	}
 	
 	//   -> UpdateDisplay
 	public static final TypeReference updateDisplayTR = new TypeReference(pos, "UpdateDisplay");
-	public static final StructDefn updateDisplay = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "UpdateDisplay"), false, new ArrayList<>());
+	public static final StructDefn updateDisplay = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "UpdateDisplay"), false, new ArrayList<>());
 	static {
 		updateDisplayTR.bind(updateDisplay);
 		message.addCase(updateDisplayTR);
@@ -322,10 +322,10 @@ public class LoadBuiltins {
 	
 	//   -> ClickEvent
 	public static final TypeReference clickEventTR = new TypeReference(pos, "ClickEvent");
-	public static final StructDefn clickEvent = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "ClickEvent"), false, new ArrayList<>());
+	public static final StructDefn clickEvent = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "ClickEvent"), false, new ArrayList<>());
 	static {
 		clickEventTR.bind(clickEvent);
-		final StructField source = new StructField(pos, pos, clickEvent, true, true, anyTR, "source", new CurrentContainer(pos, clickEvent));
+		final StructField source = new StructField(null, pos, pos, clickEvent, true, true, anyTR, "source", new CurrentContainer(pos, clickEvent));
 		clickEvent.addField(source);
 		source.fullName(new VarName(pos, clickEvent.name(), "source"));
 		event.addCase(clickEventTR);
@@ -333,16 +333,16 @@ public class LoadBuiltins {
 
 	//   -> ScrollTo
 	public static final TypeReference scrollToTR = new TypeReference(pos, "ScrollTo");
-	public static final StructDefn scrollTo = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "ScrollTo"), false, new ArrayList<>());
+	public static final StructDefn scrollTo = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "ScrollTo"), false, new ArrayList<>());
 	static {
 		scrollToTR.bind(scrollTo);
 		{
-			final StructField whereTo = new StructField(pos, pos, scrollTo, true, true, anyTR, "to", null);
+			final StructField whereTo = new StructField(null, pos, pos, scrollTo, true, true, anyTR, "to", null);
 			scrollTo.addField(whereTo);
 			whereTo.fullName(new VarName(pos, scrollTo.name(), "to"));
 		}
 		{
-			final StructField source = new StructField(pos, pos, scrollTo, true, true, anyTR, "source", new CurrentContainer(pos, scrollTo));
+			final StructField source = new StructField(null, pos, pos, scrollTo, true, true, anyTR, "source", new CurrentContainer(pos, scrollTo));
 			scrollTo.addField(source);
 			source.fullName(new VarName(pos, scrollTo.name(), "source"));
 		}
@@ -351,30 +351,30 @@ public class LoadBuiltins {
 
 	//   -> Link
 	public static final TypeReference linkTR = new TypeReference(pos, "Link");
-	public static final StructDefn link = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Link"), false, new ArrayList<>());
+	public static final StructDefn link = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Link"), false, new ArrayList<>());
 	static {
 		linkTR.bind(link);
 		
-		final StructField uri = new StructField(pos, pos, link, true, true, uriTR, "uri", null);
+		final StructField uri = new StructField(null, pos, pos, link, true, true, uriTR, "uri", null);
 		link.addField(uri);
 		uri.fullName(new VarName(pos, link.name(), "uri"));
 
-		final StructField label = new StructField(pos, pos, link, true, true, stringTR, "label", null);
+		final StructField label = new StructField(null, pos, pos, link, true, true, stringTR, "label", null);
 		link.addField(label);
 		label.fullName(new VarName(pos, link.name(), "label"));
 	}
 
 	//   -> hlml
 	public static final TypeReference hlmlTR = new TypeReference(pos, "hlml");
-	public static final StructDefn hlml = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "hlml"), false, new ArrayList<>());
+	public static final StructDefn hlml = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "hlml"), false, new ArrayList<>());
 	static {
 		hlmlTR.bind(hlml);
 		
-		final StructField uri = new StructField(pos, pos, hlml, true, true, uriTR, "uri", null);
+		final StructField uri = new StructField(null, pos, pos, hlml, true, true, uriTR, "uri", null);
 		hlml.addField(uri);
 		uri.fullName(new VarName(pos, hlml.name(), "uri"));
 
-		final StructField label = new StructField(pos, pos, hlml, true, true, stringTR, "label", null);
+		final StructField label = new StructField(null, pos, pos, hlml, true, true, stringTR, "label", null);
 		hlml.addField(label);
 		label.fullName(new VarName(pos, hlml.name(), "label"));
 	}
@@ -657,11 +657,11 @@ public class LoadBuiltins {
 
 	// Types
 	public static final TypeReference typeTR = new TypeReference(pos, "Type");
-	public static StructDefn type = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Type"), false, new ArrayList<>());
+	public static StructDefn type = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Type"), false, new ArrayList<>());
 
 	static {
 		typeTR.bind(type);
-		type.addField(new StructField(pos, type, false, true, stringTR, "type"));
+		type.addField(new StructField(null, pos, type, false, true, stringTR, "type"));
 	}
 
 	

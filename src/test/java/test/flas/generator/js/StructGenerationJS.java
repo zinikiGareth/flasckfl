@@ -50,7 +50,7 @@ public class StructGenerationJS {
 		JSString str = new JSString("str");
 		JSIfCreator ie = context.mock(JSIfCreator.class, "ie");
 		RepositoryReader repo = context.mock(RepositoryReader.class);
-		StructDefn sd = new StructDefn(pos, pos, FieldsType.STRUCT, sn, true, new ArrayList<>());
+		StructDefn sd = new StructDefn(null, pos, pos, FieldsType.STRUCT, sn, true, new ArrayList<>());
 		JSVar jsa = new JSVar("_cxt");
 		context.checking(new Expectations() {{
 			oneOf(jss).ensurePackageExists(new PackageName("test.repo"), "test.repo");
@@ -102,7 +102,7 @@ public class StructGenerationJS {
 		JSString str = new JSString("str");
 		JSString strS = new JSString("s");
 		RepositoryReader repo = context.mock(RepositoryReader.class);
-		StructDefn sd = new StructDefn(pos, pos, FieldsType.STRUCT, sn, true, new ArrayList<>());
+		StructDefn sd = new StructDefn(null, pos, pos, FieldsType.STRUCT, sn, true, new ArrayList<>());
 		JSVar jsa = new JSVar("_cxt");
 		context.checking(new Expectations() {{
 			oneOf(jss).ensurePackageExists(new PackageName("test.repo"), "test.repo");
@@ -134,7 +134,7 @@ public class StructGenerationJS {
 		}});
 		StackVisitor gen = new StackVisitor();
 		new JSGenerator(repo, jss, gen, null);
-		StructField sf = new StructField(pos, pos, sd, false, true, LoadBuiltins.stringTR, "s", new StringLiteral(pos, "hello"));
+		StructField sf = new StructField(null, pos, pos, sd, false, true, LoadBuiltins.stringTR, "s", new StringLiteral(pos, "hello"));
 		sd.addField(sf);
 		new Traverser(gen).visitStructDefn(sd);
 	}
@@ -153,8 +153,8 @@ public class StructGenerationJS {
 		}});
 		StackVisitor gen = new StackVisitor();
 		new JSGenerator(null, jss, gen, null);
-		StructDefn sd = new StructDefn(pos, pos, FieldsType.STRUCT, sn, true, new ArrayList<>());
-		StructField sf = new StructField(pos, pos, sd, true, true, LoadBuiltins.stringTR, "s", new StringLiteral(pos, "hello"));
+		StructDefn sd = new StructDefn(null, pos, pos, FieldsType.STRUCT, sn, true, new ArrayList<>());
+		StructField sf = new StructField(null, pos, pos, sd, true, true, LoadBuiltins.stringTR, "s", new StringLiteral(pos, "hello"));
 		sf.fullName(new VarName(pos, sn, "s"));
 		sd.addField(sf);
 		new Traverser(gen).withHSI().visitEntry(sf);

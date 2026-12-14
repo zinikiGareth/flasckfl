@@ -154,8 +154,8 @@ public class ExpressionGenerationJS {
 	@Test
 	public void aVarBoundToAStructFieldInsideAnAccessor() {
 		UnresolvedVar expr = new UnresolvedVar(pos, "p");
-		StructDefn ctr = new StructDefn(pos, FieldsType.STRUCT, pkg.uniqueName(), "All", true);
-		StructField sf = new StructField(pos, ctr, false, true, LoadBuiltins.stringTR, "x");
+		StructDefn ctr = new StructDefn(null, pos, FieldsType.STRUCT, pkg.uniqueName(), "All", true);
+		StructField sf = new StructField(null, pos, ctr, false, true, LoadBuiltins.stringTR, "x");
 		sf.fullName(new VarName(pos, pkg, "x"));
 		expr.bind(sf);
 		JSExpr r = context.mock(JSExpr.class, "r");
@@ -257,7 +257,7 @@ public class ExpressionGenerationJS {
 			oneOf(nv).result(x);
 		}});
 		UnresolvedVar expr = new UnresolvedVar(pos, "Ctor");
-		expr.bind(new StructDefn(pos, FieldsType.STRUCT, "test__repo", "Ctor", true));
+		expr.bind(new StructDefn(null, pos, FieldsType.STRUCT, "test__repo", "Ctor", true));
 		StackVisitor stackv = new StackVisitor();
 		stackv.push(nv);
 		new ExprGeneratorJS(state, stackv, meth, false);
@@ -320,7 +320,7 @@ public class ExpressionGenerationJS {
 		fn.setConstness(new FunctionConstness((String)null));
 		FunctionIntro fi = new FunctionIntro(name, new ArrayList<>());
 		UnresolvedVar expr = new UnresolvedVar(pos, "Ctor");
-		expr.bind(new StructDefn(pos, FieldsType.STRUCT, "test.repo", "Ctor", true));
+		expr.bind(new StructDefn(null, pos, FieldsType.STRUCT, "test.repo", "Ctor", true));
 		FunctionCaseDefn fcd = new FunctionCaseDefn(pos, intro, null, expr);
 		fi.functionCase(fcd);
 		fn.intro(fi);
@@ -346,7 +346,7 @@ public class ExpressionGenerationJS {
 		StackVisitor sv = new StackVisitor();
 		new JSGenerator(null, jss, sv, null);
 		UnresolvedVar expr = new UnresolvedVar(pos, "Ctor");
-		expr.bind(new StructDefn(pos, FieldsType.STRUCT, "test.repo", "Ctor", true));
+		expr.bind(new StructDefn(null, pos, FieldsType.STRUCT, "test.repo", "Ctor", true));
 		ObjectMethod om = new ObjectMethod(pos, fnName, new ArrayList<>(), null, null);
 		om.sendMessage(new SendMessage(pos, expr));
 		StandaloneMethod sm = new StandaloneMethod(om);
@@ -454,10 +454,10 @@ public class ExpressionGenerationJS {
 	public void aConstructorApplicationWithArgs() {
 		UnresolvedVar nilOp = new UnresolvedVar(pos, "Nil");
 		UnresolvedVar fn = new UnresolvedVar(pos, "Cons");
-		StructDefn nilT = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(LoadBuiltins.builtinPkg, "Nil"), false, new ArrayList<>());
-		StructDefn consT = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(LoadBuiltins.builtinPkg, "Cons"), false, new ArrayList<>());
-		consT.addField(new StructField(pos, consT, false, true, new TypeReference(pos, "A"), "head"));
-		consT.addField(new StructField(pos, consT, false, true, new TypeReference(pos, "List", new TypeReference(pos, "A")), "tail"));
+		StructDefn nilT = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(LoadBuiltins.builtinPkg, "Nil"), false, new ArrayList<>());
+		StructDefn consT = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(LoadBuiltins.builtinPkg, "Cons"), false, new ArrayList<>());
+		consT.addField(new StructField(null, pos, consT, false, true, new TypeReference(pos, "A"), "head"));
+		consT.addField(new StructField(null, pos, consT, false, true, new TypeReference(pos, "List", new TypeReference(pos, "A")), "tail"));
 		fn.bind(consT);
 		nilOp.bind(nilT);
 		ApplyExpr ae = new ApplyExpr(pos, fn, new StringLiteral(pos, "hello"), nilOp);
@@ -525,8 +525,8 @@ public class ExpressionGenerationJS {
 	public void errorsWantToBeCreatedThroughTheContext() {
 		StringLiteral lit = new StringLiteral(pos, "error message");
 		UnresolvedVar err = new UnresolvedVar(pos, "Error");
-		StructDefn errT = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(LoadBuiltins.builtinPkg, "Error"), false, new ArrayList<>());
-		errT.addField(new StructField(pos, errT, false, true, LoadBuiltins.stringTR, "msg"));
+		StructDefn errT = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(LoadBuiltins.builtinPkg, "Error"), false, new ArrayList<>());
+		errT.addField(new StructField(null, pos, errT, false, true, LoadBuiltins.stringTR, "msg"));
 		err.bind(errT);
 		ApplyExpr ae = new ApplyExpr(pos, err, lit);
 		JSString s = new JSString("s");

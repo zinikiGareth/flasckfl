@@ -1,0 +1,16 @@
+We should get an error message if the card references a non-existent type.
+At the time of writing, it threw an exception
+
+	contract LifC
+		ready
+		
+	card Fudge
+		state
+			List[Toffee] toffees
+		
+		template index
+			toffees <- toffees
+
+		implements LifC
+			ready
+				toffees <- [Toffee "hi"]

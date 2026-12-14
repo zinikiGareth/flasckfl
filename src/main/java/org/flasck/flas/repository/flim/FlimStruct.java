@@ -56,7 +56,7 @@ public class FlimStruct implements TDAParsing {
 	}
 	
 	private void create(InputPosition pos) {
-		sd = new StructDefn(pos, pos, FieldsType.STRUCT, tn, false, polys);
+		sd = new StructDefn(errors, pos, pos, FieldsType.STRUCT, tn, false, polys);
 		repository.newStruct(errors, sd);
 	}
 	

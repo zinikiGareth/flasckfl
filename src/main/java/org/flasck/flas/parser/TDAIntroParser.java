@@ -268,7 +268,7 @@ public class TDAIntroParser extends BlockLocationTracker implements TDAParsing {
 			return new IgnoreNestedParser(errors);
 		}
 		final FieldsType ty = FieldsDefn.FieldsType.valueOf(kw.text.toUpperCase());
-		final StructDefn sd = new StructDefn(kw.location, tn.location, ty, sn, true, polys);
+		final StructDefn sd = new StructDefn(errors, kw.location, tn.location, ty, sn, true, polys);
 		consumer.newStruct(errors, sd);
 		errors.logReduction("fields-defn", kw.location, lastLoc);
 		return new TDAParsingWithAction(

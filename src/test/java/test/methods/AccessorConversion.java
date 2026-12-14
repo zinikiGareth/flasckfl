@@ -154,8 +154,8 @@ public class AccessorConversion {
 		AccessorConvertor ac = new AccessorConvertor(nv, errors, repository, null);
 		FunctionName an = FunctionName.function(pos, pkg, "f");
 		FunctionDefinition fn = new FunctionDefinition(an, 0, null);
-		StructDefn sd = new StructDefn(pos, pos, FieldsType.STRUCT, new SolidName(pkg, "Struct"), true, new ArrayList<>());
-		StructField sf = new StructField(pos, sd, true, true, LoadBuiltins.stringTR, "fld");
+		StructDefn sd = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(pkg, "Struct"), true, new ArrayList<>());
+		StructField sf = new StructField(null, pos, sd, true, true, LoadBuiltins.stringTR, "fld");
 		sf.fullName(new VarName(pos, sd.name(), "x"));
 		sd.addField(sf);
 		fn.bindType(sd);
