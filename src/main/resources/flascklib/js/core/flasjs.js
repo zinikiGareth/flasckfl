@@ -914,8 +914,13 @@ FLClosure.prototype.eval = function(_cxt) {
     return this.val;
   this.args[0] = _cxt;
   this.obj = _cxt.full(this.obj);
-  if (this.obj instanceof FLError)
+  if (this.obj instanceof FLError) {
+    if (this.fn == FLError.prototype._field_message) {
+      this.val = this.fn.apply(this.obj, this.args.slice(0, 1));
+      return this.val;
+    }
     return this.obj;
+  }
   if (this.fn instanceof FLError)
     return this.fn;
   var cnt = this.fn.nfargs();
@@ -1624,6 +1629,7 @@ FLContext.returnNull = function(_cxt) {
   return null;
 };
 FLContext.prototype.mkacor = function(meth, obj, cnt) {
+  debugger;
   if (cnt == 0) {
     if (typeof obj === "undefined" || obj === null)
       return obj;
@@ -1663,8 +1669,9 @@ FLContext.prototype.head = function(obj) {
 };
 FLContext.prototype.spine = function(obj) {
   obj = this.head(obj);
-  if (obj instanceof FLError)
+  if (obj instanceof FLError) {
     return obj;
+  }
   if (!obj)
     return [];
   if (Array.isArray(obj))
@@ -1721,6 +1728,8 @@ FLContext.prototype.isA = function(val, ty) {
       return val === true;
     case "False":
       return val === false;
+    case "Error":
+      return val instanceof FLError;
     case "Number":
       return typeof val == "number";
     case "String":

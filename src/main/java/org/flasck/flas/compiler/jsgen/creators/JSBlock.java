@@ -95,6 +95,7 @@ import org.flasck.flas.parsedForm.TupleMember;
 import org.flasck.flas.parsedForm.TypedPattern;
 import org.flasck.flas.parsedForm.VarPattern;
 import org.flasck.flas.parser.ut.UnitDataDeclaration;
+import org.flasck.flas.repository.LoadBuiltins;
 import org.flasck.flas.tc3.NamedType;
 import org.zinutils.bytecode.IExpr;
 import org.zinutils.bytecode.mock.IndentWriter;
@@ -536,7 +537,18 @@ public class JSBlock implements JSBlockCreator {
 
 	@Override
 	public void errorNoCase() {
-		stmts.add(new JSError(creating.getName() + ": no matching case"));
+		JSExpr stmt = new JSError(creating.getName() + ": no matching case");
+		for (int i=creating.args.size()-1;i>=1;i--) {
+			JSExpr e = creating.args.get(i);
+
+			JSBlock ifCase = new JSBlock(this.creating, fns, closures);
+			ifCase.stmts.add(new JSReturn(e));
+			JSBlock elseCase = new JSBlock(this.creating, fns, closures);
+			elseCase.stmts.add(stmt);
+			
+			stmt = new JSIfExpr(new IsAExpr(e, LoadBuiltins.error.name), ifCase, elseCase);
+		}
+		stmts.add(stmt);
 	}
 
 	@Override
