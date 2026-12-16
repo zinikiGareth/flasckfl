@@ -32,9 +32,16 @@ public class SolidName implements NameOfThing, Comparable<NameOfThing> {
 	
 	@Override
 	public String jsName() {
-		if (container == null || container.jsName() == null || container.jsName().length() == 0)
-			return name;
-		return container.jsName() + "." + name;
+		if (container == null || container.jsName() == null || container.jsName().length() == 0) {
+			switch (name) {
+			case "Error":
+				return "FLError";
+			default:
+				return name;
+			}
+		} else {
+			return container.jsName() + "." + name;
+		}
 	}
 
 	public String javaPackageName() {
@@ -48,6 +55,8 @@ public class SolidName implements NameOfThing, Comparable<NameOfThing> {
 		if (container == null || (container instanceof PackageName && ((PackageName)container).baseName() == null)) {
 			if (name.equals("Entity"))
 				return J.JVM_FIELDS_CONTAINER_WRAPPER;
+			else if (name.equals("Error"))
+				return J.FLERROR;
 			else
 				return J.BUILTINPKG + "." + name;
 		} else

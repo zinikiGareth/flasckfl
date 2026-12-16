@@ -4,6 +4,9 @@ var FLError = class _FLError extends Error {
     super(msg);
     this.name = "FLError";
   }
+  _field_message() {
+    return this.message;
+  }
   _compare(_cxt, other) {
     if (!(other instanceof _FLError))
       return false;

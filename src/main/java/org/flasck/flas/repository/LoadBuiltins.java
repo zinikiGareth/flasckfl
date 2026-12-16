@@ -55,7 +55,9 @@ public class LoadBuiltins {
 	//   -> error
 	public static final StructDefn error = new StructDefn(null, pos, pos, FieldsType.STRUCT, new SolidName(builtinPkg, "Error"), false, new ArrayList<>());
 	static {
-		error.addField(new StructField(null, pos, error, true, true, stringTR, "message"));
+		StructField sf = new StructField(null, pos, error, true, true, stringTR, "message");
+		sf.fullName(new VarName(pos, error.name, "message"));
+		error.addField(sf);
 	}
 
 	//   -> any
