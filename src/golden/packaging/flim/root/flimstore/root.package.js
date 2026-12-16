@@ -51,6 +51,8 @@ var first = function(_cxt, _0) {
   } else if (_cxt.isA(_0, 'Nil')) {
     const _v1 = FLError.eval(_cxt, 'empty list');
     return _v1;
+  } else if (_cxt.isA(_0, 'Error')) {
+    return _0;
   } else 
     return FLError.eval(_cxt, 'first: no matching case');
 }
@@ -69,6 +71,8 @@ var listLength = function(_cxt, _0) {
     return _v4;
   } else if (_cxt.isA(_0, 'Nil')) {
     return 0;
+  } else if (_cxt.isA(_0, 'Error')) {
+    return _0;
   } else 
     return FLError.eval(_cxt, 'listLength: no matching case');
 }

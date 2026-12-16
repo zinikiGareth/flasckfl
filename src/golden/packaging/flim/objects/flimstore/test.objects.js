@@ -48,6 +48,8 @@ test__objects.Accumulator.prototype.inc = function(_cxt, _0) {
     const _v3 = Assign.eval(_cxt, this, 'n', _v2);
     const _v4 = _cxt.array(_v3);
     return _v4;
+  } else if (_cxt.isA(_0, 'Error')) {
+    return _0;
   } else 
     return FLError.eval(_cxt, 'inc: no matching case');
 }

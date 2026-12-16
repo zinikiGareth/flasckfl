@@ -101,7 +101,7 @@ public class HSIGeneration {
 		meth.argument("_0");
 		meth.errorNoCase();
 		meth.write(w, new HashSet<>(), exports);
-		assertEquals("\npkg.fred = function(_cxt, _0) {\n  return FLError.eval(_cxt, 'fred: no matching case');\n}\n\npkg.fred.nfargs = function() { return 1; }\n", sw.toString());
+		assertEquals("\npkg.fred = function(_cxt, _0) {\n  if (_cxt.isA(_0, 'Error')) {\n    return _0;\n  } else \n    return FLError.eval(_cxt, 'fred: no matching case');\n}\n\npkg.fred.nfargs = function() { return 1; }\n", sw.toString());
 	}
 	
 	@Test

@@ -11,6 +11,8 @@ test__golden.current = function(_cxt, _0) {
     const _v1 = _cxt.mkacor(test__objects.Accumulator.prototype.value,t,1);
     const _v2 = _cxt.closure(_v1, 0);
     return _v2;
+  } else if (_cxt.isA(_0, 'Error')) {
+    return _0;
   } else 
     return FLError.eval(_cxt, 'current: no matching case');
 }

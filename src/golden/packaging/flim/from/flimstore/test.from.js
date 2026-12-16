@@ -59,6 +59,8 @@ test__from.f = function(_cxt, _0) {
     const h = _0;
     const _v1 = _cxt.mkacor(test__from.Hello.prototype._field_n,h,0);
     return _v1;
+  } else if (_cxt.isA(_0, 'Error')) {
+    return _0;
   } else 
     return FLError.eval(_cxt, 'f: no matching case');
 }
