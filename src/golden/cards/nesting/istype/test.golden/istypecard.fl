@@ -1,0 +1,28 @@
+We want to allow multiple cards to be nested, and put them in the right slots
+
+	contract Lifecycle
+		nest (Card c)
+
+	card Index
+		template index
+			slot <- "hello, "
+	
+	card Pane
+		template pane
+			slot <- "world"
+
+	card Root 
+		state
+			Index index
+			Pane pane
+		
+		template root
+			index <- index
+			pane <- pane
+
+		implements Lifecycle
+			nest c
+				| istype Index c
+					index <- c
+				| istype Pane c
+					pane <- c
