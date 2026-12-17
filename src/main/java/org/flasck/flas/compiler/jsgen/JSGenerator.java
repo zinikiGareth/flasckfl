@@ -652,6 +652,7 @@ public class JSGenerator extends LeafAdapter implements HSIVisitor, ResultAware,
 	public void visitCardDefn(CardDefinition cd) {
 		PackageName pkg = (PackageName) cd.name().container();
 		jse.ensurePackageExists(pkg, pkg.uniqueName());
+		jse.card(cd);
 		agentCreator = jse.newClass(pkg, cd.name());
 		templateCreator = agentCreator;
 		agentCreator.inheritsFrom(new PackageName("FLCard"), J.FLCARD);

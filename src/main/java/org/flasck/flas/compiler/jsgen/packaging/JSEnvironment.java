@@ -24,6 +24,7 @@ import org.flasck.flas.compiler.jsgen.form.JSLiteral;
 import org.flasck.flas.compiler.jsgen.form.JSString;
 import org.flasck.flas.compiler.templates.EventTargetZones;
 import org.flasck.flas.errors.ErrorReporter;
+import org.flasck.flas.parsedForm.CardDefinition;
 import org.flasck.flas.parsedForm.ContractDecl;
 import org.flasck.flas.parsedForm.HandlerImplements;
 import org.flasck.flas.parsedForm.ObjectDefn;
@@ -52,6 +53,7 @@ public class JSEnvironment implements JSStorage {
 	// The idea is that there is one file per package
 	private final Map<String, JSFile> files = new TreeMap<String, JSFile>();
 	private final List<StructDefn> structs = new ArrayList<>();
+	private final List<CardDefinition> cards = new ArrayList<>();
 	private final List<ContractDecl> contracts = new ArrayList<>();
 	private final List<ObjectDefn> objects = new ArrayList<>();
 	private final List<HandlerImplements> handlers = new ArrayList<>();
@@ -179,6 +181,11 @@ public class JSEnvironment implements JSStorage {
 	}
 
 	@Override
+	public void card(CardDefinition c) {
+		cards.add(c);
+	}
+
+	@Override
 	public void struct(StructDefn s) {
 		structs.add(s);
 	}
@@ -208,6 +215,8 @@ public class JSEnvironment implements JSStorage {
 			JSMethod ifn = new JSMethod(this, null, pp, false, "_init");
 			ifn.noJVM();
 			ifn.argument("_cxt");
+			for (CardDefinition cd : cards)
+				ifn.cxtMethod("registerCard", new JSString(cd.name().uniqueName()), ifn.literal(cd.name().jsName()));
 			for (ContractDecl cd : contracts)
 				ifn.cxtMethod("registerContract", new JSString(cd.name().uniqueName()), ifn.newOf(cd.name()));
 			for (ObjectDefn od : objects)

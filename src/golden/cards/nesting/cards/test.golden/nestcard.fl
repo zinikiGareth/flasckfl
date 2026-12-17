@@ -1,0 +1,19 @@
+Here we can define a card that we want to nest within another card by name.
+
+	contract Lifecycle
+		ready
+
+	card Fred
+		template fred
+			text <- "hello, world"
+	
+	card Bert
+		state
+			Card c
+			
+		template bert
+			nesting <- c
+
+		implements Lifecycle
+			ready
+				c <- Fred

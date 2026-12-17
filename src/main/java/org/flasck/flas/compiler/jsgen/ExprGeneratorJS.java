@@ -15,6 +15,7 @@ import org.flasck.flas.compiler.jsgen.form.JSCurryArg;
 import org.flasck.flas.compiler.jsgen.form.JSExpr;
 import org.flasck.flas.compiler.jsgen.form.JSThis;
 import org.flasck.flas.parsedForm.AnonymousVar;
+import org.flasck.flas.parsedForm.CardDefinition;
 import org.flasck.flas.parsedForm.CastExpr;
 import org.flasck.flas.parsedForm.CheckTypeExpr;
 import org.flasck.flas.parsedForm.CurrentContainer;
@@ -263,6 +264,10 @@ public class ExprGeneratorJS extends LeafAdapter implements ResultAware {
 				sv.result(call);
 			} else
 				sv.result(fn);
+		} else if (defn instanceof CardDefinition) {
+			JSExpr cardType = block.string(defn.name().uniqueName());
+			JSExpr cfn = block.cxtMethod("createCard", cardType);
+			sv.result(cfn);
 		} else {
 			for (ExprGeneratorModule m : modules) {
 				if (m.generateFnOrCtor(sv, state, block, defn, myName, nargs))

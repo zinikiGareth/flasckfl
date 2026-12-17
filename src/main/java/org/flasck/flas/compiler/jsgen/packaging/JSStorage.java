@@ -8,6 +8,7 @@ import org.flasck.flas.commonBase.names.PackageName;
 import org.flasck.flas.compiler.jsgen.creators.JSClassCreator;
 import org.flasck.flas.compiler.jsgen.creators.JSMethodCreator;
 import org.flasck.flas.compiler.templates.EventTargetZones;
+import org.flasck.flas.parsedForm.CardDefinition;
 import org.flasck.flas.parsedForm.ContractDecl;
 import org.flasck.flas.parsedForm.HandlerImplements;
 import org.flasck.flas.parsedForm.ObjectDefn;
@@ -33,6 +34,7 @@ public interface JSStorage {
 	Iterable<ContentObject> files();
 	ContentObject fileFor(String s);
 
+	void card(CardDefinition c);
 	void struct(StructDefn s);
 	void contract(ContractDecl cd);
 	void object(ObjectDefn cd);

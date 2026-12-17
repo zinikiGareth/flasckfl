@@ -1,0 +1,6 @@
+JVM running system test test.golden._st_nestcard
+JVM PASS create the card
+JVM test.golden._st_nestcard all stages passed
+JS running system test test.golden._st_nestcard
+JS PASS create the card
+JS test.golden._st_nestcard all stages passed

@@ -204,3 +204,4 @@ src/golden/cards/templates/structs
 src/golden/assembly/consistency
 src/golden/regression/duplvar
 src/golden/objects/sharing
+src/golden/cards/nesting/cards

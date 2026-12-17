@@ -14,6 +14,7 @@ import org.flasck.flas.commonBase.names.NameOfThing;
 import org.flasck.flas.commonBase.names.TemplateName;
 import org.flasck.flas.errors.ErrorReporter;
 import org.flasck.flas.parser.CardElementsConsumer;
+import org.flasck.flas.repository.LoadBuiltins;
 import org.flasck.flas.repository.RepositoryEntry;
 import org.flasck.flas.tc3.NamedType;
 import org.flasck.flas.tc3.Type;
@@ -148,12 +149,12 @@ public class CardDefinition implements Locatable, CardElementsConsumer, Reposito
 
 	@Override
 	public int argCount() {
-		throw new NotImplementedException();
+		return 0;
 	}
 
 	@Override
 	public Type get(int pos) {
-		throw new NotImplementedException();
+		return LoadBuiltins.card;
 	}
 
 	@Override

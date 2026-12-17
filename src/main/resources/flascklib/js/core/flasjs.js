@@ -1947,6 +1947,15 @@ FLContext.prototype._bindNamedHandler = function(nh) {
 FLContext.prototype.unsubscribeAll = function(card) {
   this.env.unsubscribeAll(this, card);
 };
+FLContext.prototype.registerCard = function(name, card) {
+  this.env.registerCard(name, card);
+};
+FLContext.prototype.createCard = function(card) {
+  var cd = this.env.cardRegister[card];
+  debugger;
+  var makeCard = new cd(this);
+  return makeCard;
+};
 FLContext.prototype.createRoutingCard = function(card) {
   if (this.env.createRoutingCard) {
     this.env.createRoutingCard(card);
@@ -3610,6 +3619,7 @@ var CommonEnv = function(bridge, broker) {
   this.objects["org.flasck.jvm.builtin.Crobag"] = Crobag;
   this.objects["org.flasck.jvm.builtin.CroEntry"] = CroEntry;
   this.objects["Calendar"] = Calendar;
+  this.cardRegister = {};
   this.logger = bridge;
   this.broker = broker;
   this.nextDivId = 1;
@@ -3710,6 +3720,9 @@ CommonEnv.prototype.addAll = function(ret2, m) {
     } else
       ret2.push(m);
   }
+};
+CommonEnv.prototype.registerCard = function(name, card) {
+  this.cardRegister[name] = card;
 };
 CommonEnv.prototype.newContext = function() {
   return new FLContext(this, this.broker);

@@ -96,7 +96,8 @@ test__golden.Mumble._C1.prototype.doit = function(_cxt, _0) {
 test__golden.Mumble._C1.prototype.doit.nfargs = function() { return 1; }
 
 test__golden._init = function(_cxt) {
-  const _v1 = _cxt.registerStruct('test.golden.Mumble.Fred', test__golden.Mumble.Fred);
+  const _v1 = _cxt.registerCard('test.golden.Mumble', test__golden.Mumble);
+  const _v2 = _cxt.registerStruct('test.golden.Mumble.Fred', test__golden.Mumble.Fred);
   if (_cxt.isTruthy(test__golden._builtin_init)) {
     test__golden._builtin_init(_cxt);
   }
