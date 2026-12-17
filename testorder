@@ -205,3 +205,4 @@ src/golden/assembly/consistency
 src/golden/regression/duplvar
 src/golden/objects/sharing
 src/golden/cards/nesting/cards
+src/golden/cards/nesting/istype

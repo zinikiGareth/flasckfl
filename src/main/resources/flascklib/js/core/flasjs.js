@@ -1716,9 +1716,6 @@ FLContext.prototype.isTruthy = function(val) {
   return !!val;
 };
 FLContext.prototype.isA = function(val, ty) {
-  if (val instanceof Object && "_areYouA" in val) {
-    return val._areYouA(this, ty);
-  }
   switch (ty) {
     case "Any":
       return true;
@@ -1740,8 +1737,12 @@ FLContext.prototype.isA = function(val, ty) {
       return Array.isArray(val) && val.length == 0;
     case "Cons":
       return Array.isArray(val) && val.length > 0;
-    default:
+    default: {
+      if (val instanceof Object && "_areYouA" in val) {
+        return val._areYouA(this, ty);
+      }
       return false;
+    }
   }
 };
 FLContext.prototype.compare = function(left, right) {
@@ -2346,11 +2347,21 @@ Image.prototype.toString = function() {
 };
 
 // src/main/javascript/runtime/card.js
-var FLCard = function(cx2) {
+var FLCard = function(cx2, rt, clzname) {
+  this._clzname = clzname;
   this._renderTree = null;
   this._containedIn = null;
   this._scrollables = null;
   this._scrollInfo = /* @__PURE__ */ new Map();
+};
+FLCard.prototype._areYouA = function(cx2, ty) {
+  if (ty == "Card") {
+    return true;
+  } else if (ty == this._clzname) {
+    return true;
+  } else {
+    return false;
+  }
 };
 FLCard.prototype._renderInto = function(_cxt, div) {
   this._containedIn = div;

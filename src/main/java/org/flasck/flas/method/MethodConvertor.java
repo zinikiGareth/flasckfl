@@ -10,6 +10,7 @@ import org.flasck.flas.commonBase.MemberExpr;
 import org.flasck.flas.errors.ErrorReporter;
 import org.flasck.flas.parsedForm.ActionMessage;
 import org.flasck.flas.parsedForm.AssignMessage;
+import org.flasck.flas.parsedForm.CheckTypeExpr;
 import org.flasck.flas.parsedForm.FunctionCaseDefn;
 import org.flasck.flas.parsedForm.FunctionIntro;
 import org.flasck.flas.parsedForm.Messages;
@@ -29,6 +30,7 @@ public class MethodConvertor extends LeafAdapter implements ResultAware {
 	private final FunctionIntro fi;
 	private boolean msgHasGuard = false;
 	private boolean haveGuards = false;
+	private boolean ignoreNext = false;
 
 	public MethodConvertor(ErrorReporter errors, NestedVisitor sv, ObjectActionHandler oah) {
 		fi = new FunctionIntro(oah.name(), new ArrayList<>());
@@ -47,6 +49,10 @@ public class MethodConvertor extends LeafAdapter implements ResultAware {
 	public void visitExpr(Expr expr, int nArgs) {
 		if (!haveGuards)
 			return;
+		if (ignoreNext) {
+			ignoreNext = false;
+			return;
+		}
 		
 		msgHasGuard = true;
 		if (expr instanceof ApplyExpr)
@@ -55,6 +61,8 @@ public class MethodConvertor extends LeafAdapter implements ResultAware {
 			;
 		else
 			results.add(expr);
+		if (expr instanceof CheckTypeExpr)
+			ignoreNext = true;
 	}
 
 

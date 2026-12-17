@@ -8,4 +8,4 @@ We should be able to reference the "event" in an event handler in a nested funct
 			value <- from
 				from = calculate ev.source
 				
-		calculate (Any a) = 42		
+		calculate (Any a) = 42

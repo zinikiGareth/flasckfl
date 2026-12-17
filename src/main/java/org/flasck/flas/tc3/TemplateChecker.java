@@ -11,6 +11,7 @@ import org.flasck.flas.commonBase.Expr;
 import org.flasck.flas.commonBase.names.NameOfThing;
 import org.flasck.flas.errors.ErrorReporter;
 import org.flasck.flas.lifting.DependencyGroup;
+import org.flasck.flas.parsedForm.CardDefinition;
 import org.flasck.flas.parsedForm.ObjectDefn;
 import org.flasck.flas.parsedForm.StructDefn;
 import org.flasck.flas.parsedForm.Template;
@@ -200,6 +201,7 @@ public class TemplateChecker extends LeafAdapter implements ResultAware {
 			if (!(
 				LoadBuiltins.crobag.equals(etype) ||
 				LoadBuiltins.card.equals(etype) ||
+				etype instanceof CardDefinition ||
 				TypeHelpers.isListCard(etype)
 			)) {
 				errors.message(pos, "cannot render " + etype.signature() + " in punnet");

@@ -25,6 +25,6 @@ public class CheckTypeExpr implements Expr {
 	
 	@Override
 	public String toString() {
-		return "(type " + type + ")";
+		return "(type " + type + ": " + expr + ")";
 	}
 }

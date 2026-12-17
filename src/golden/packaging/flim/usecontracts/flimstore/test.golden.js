@@ -5,7 +5,7 @@ import { Application, Assign, AssignCons, AssignItem, Debug, ResponseWithMessage
 import { test__contract } from "/js/test.contract.js";
 
 test__golden.Mumble = function(_cxt) {
-  FLCard.call(this, _cxt, null);
+  FLCard.call(this, _cxt, null, 'test.golden.Mumble');
   this._contracts = new ContractStore(_cxt);
   this.state = _cxt.fields();
   this._contracts.require(_cxt, 'svc', 'test.contract.ForService');

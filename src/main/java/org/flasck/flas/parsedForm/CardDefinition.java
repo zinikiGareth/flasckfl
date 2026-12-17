@@ -161,6 +161,8 @@ public class CardDefinition implements Locatable, CardElementsConsumer, Reposito
 	public boolean incorporates(InputPosition pos, Type other) {
 		if (other == this)
 			return true;
+		else if (other == LoadBuiltins.card)
+			return true;
 		else
 			throw new NotImplementedException("cannot handle card defn incorporates " + other);
 	}

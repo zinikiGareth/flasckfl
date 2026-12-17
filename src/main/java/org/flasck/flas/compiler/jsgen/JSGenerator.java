@@ -673,6 +673,7 @@ public class JSGenerator extends LeafAdapter implements HSIVisitor, ResultAware,
 			updateDisplay.returnsType("void");
 			updateDisplay.returnVoid();
 		}
+		ctor.superArg(new JSString(cd.cardName.uniqueName()));
 		ctor.stateField(true);
 		JSMethodCreator meth = agentCreator.createMethod("name", true);
 		meth.argument("_cxt");
