@@ -1629,7 +1629,6 @@ FLContext.returnNull = function(_cxt) {
   return null;
 };
 FLContext.prototype.mkacor = function(meth, obj, cnt) {
-  debugger;
   if (cnt == 0) {
     if (typeof obj === "undefined" || obj === null)
       return obj;
@@ -1953,7 +1952,6 @@ FLContext.prototype.registerCard = function(name, card) {
 };
 FLContext.prototype.createCard = function(card) {
   var cd = this.env.cardRegister[card];
-  debugger;
   var makeCard = new cd(this);
   return makeCard;
 };
