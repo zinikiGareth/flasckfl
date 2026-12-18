@@ -600,6 +600,12 @@ public class RepositoryResolver extends LeafAdapter implements Resolver, ModuleE
 			}
 		} else if (nt instanceof UnionTypeDefn) {
 			errors.message(expr.fld.location(), "cannot access members of unions");
+		} else if (nt instanceof Primitive) {
+			if (nt == LoadBuiltins.card) {
+				errors.message(expr.fld.location(), "use specific card type to access contracts");
+			} else {
+				errors.message(expr.fld.location(), nt.name() + " does not have members");
+			}
 		} else
 			throw new NotImplementedException("cannot handle member of type " + nt.getClass());
 	}

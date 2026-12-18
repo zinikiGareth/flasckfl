@@ -1,0 +1,19 @@
+You can't invoke methods on a "Card" - you need a Card instance or Contract
+
+	contract Lifecycle
+		ready
+		
+	contract SayHello
+		hello
+
+	card Fred
+		implements SayHello
+			hello
+	
+	card Bert
+		state
+			Card f <- Fred
+			
+		implements Lifecycle
+			ready
+				<- f.hello
