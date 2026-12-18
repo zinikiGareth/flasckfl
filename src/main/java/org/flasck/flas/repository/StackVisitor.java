@@ -908,6 +908,14 @@ public class StackVisitor implements NestedVisitor, HSIVisitor, TreeOrderVisitor
 			throw new InvalidUsageException("Should end up with just top entry: " + stack);
 	}
 
+	public void visitHSI(LogicHolder sd) {
+		hsi.visitHSI(sd);
+	}
+
+	public void leaveHSI(LogicHolder sd) {
+		hsi.leaveHSI(sd);
+	}
+
 	public void hsiArgs(List<Slot> slots) {
 		hsi.hsiArgs(slots);
 	}

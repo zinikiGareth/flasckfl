@@ -24,6 +24,7 @@ public class JSFunctionStateStore implements JSFunctionState {
 	private JSExpr ocmsgs;
 	private boolean cacheResult;
 	private final Map<Class<?>, Map<String, Object>> moduleCaches;
+	private Boolean genMethod = null;
 
 	public JSFunctionStateStore(JSMethodCreator meth) {
 		this(meth, new TreeMap<>(), new TreeMap<>(IntroduceVar.comparator), new HashMap<>(), new HashMap<>());
@@ -163,5 +164,20 @@ public class JSFunctionStateStore implements JSFunctionState {
 	@Override
 	public Map<Class<?>, Map<String, Object>> moduleCaches() {
 		return moduleCaches;
+	}
+
+	@Override
+	public void willGenerateMethod() {
+		genMethod = true;
+	}
+
+	@Override
+	public void wontGenerateMethod() {
+		genMethod = false;
+	}
+
+	@Override
+	public boolean generatingMethod() {
+		return genMethod.booleanValue();
 	}
 }

@@ -50,6 +50,7 @@ import org.flasck.flas.parsedForm.FunctionIntro;
 import org.flasck.flas.parsedForm.HandlerImplements;
 import org.flasck.flas.parsedForm.Implements;
 import org.flasck.flas.parsedForm.ImplementsContract;
+import org.flasck.flas.parsedForm.LogicHolder;
 import org.flasck.flas.parsedForm.ObjectAccessor;
 import org.flasck.flas.parsedForm.ObjectContract;
 import org.flasck.flas.parsedForm.ObjectCtor;
@@ -85,6 +86,7 @@ import org.flasck.jvm.fl.ClientContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.zinutils.bytecode.JavaInfo.Access;
+import org.zinutils.exceptions.CantHappenException;
 import org.zinutils.exceptions.NotImplementedException;
 
 public class JSGenerator extends LeafAdapter implements HSIVisitor, ResultAware, SharesState {
@@ -172,6 +174,21 @@ public class JSGenerator extends LeafAdapter implements HSIVisitor, ResultAware,
 	@Override
 	public void shareWith(SystemTestModule module) {
 		module.inject(jse, structCreator, meth, state, block, runner);
+	}
+
+	@Override
+	public void visitHSI(LogicHolder sd) {
+		if (sd instanceof ObjectMethod || sd instanceof ObjectCtor) {
+			this.state.willGenerateMethod();
+		} else if (sd instanceof FunctionDefinition) {
+			this.state.wontGenerateMethod();
+		} else {
+			throw new CantHappenException("unrecognized logicholder type: " + sd.getClass());
+		}
+	}
+
+	@Override
+	public void leaveHSI(LogicHolder sd) {
 	}
 
 	@Override

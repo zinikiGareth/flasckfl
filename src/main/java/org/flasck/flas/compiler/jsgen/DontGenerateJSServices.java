@@ -5,6 +5,7 @@ import java.util.List;
 import org.flasck.flas.commonBase.names.NameOfThing;
 import org.flasck.flas.hsi.HSIVisitor;
 import org.flasck.flas.hsi.Slot;
+import org.flasck.flas.parsedForm.LogicHolder;
 import org.flasck.flas.parsedForm.ObjectMethod;
 import org.flasck.flas.parsedForm.ServiceDefinition;
 import org.flasck.flas.parsedForm.ut.TestStepHolder;
@@ -76,5 +77,13 @@ public class DontGenerateJSServices extends LeafAdapter implements HSIVisitor{
 
 	@Override
 	public void endSwitch() {
+	}
+	
+	@Override
+	public void visitHSI(LogicHolder sd) {
+	}
+
+	@Override
+	public void leaveHSI(LogicHolder sd) {
 	}
 }

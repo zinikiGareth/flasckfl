@@ -12,6 +12,7 @@ import org.flasck.flas.compiler.jsgen.form.JSVar;
 import org.flasck.flas.hsi.HSIVisitor;
 import org.flasck.flas.hsi.Slot;
 import org.flasck.flas.parsedForm.FunctionIntro;
+import org.flasck.flas.parsedForm.LogicHolder;
 import org.flasck.flas.repository.LeafAdapter;
 import org.flasck.flas.repository.NestedVisitor;
 import org.flasck.flas.repository.ResultAware;
@@ -44,7 +45,15 @@ public class JSHSIGenerator extends LeafAdapter implements HSIVisitor, ResultAwa
 		}
 		switchStack.add(0, currentLevel);
 	}
-	
+
+	@Override
+	public void visitHSI(LogicHolder sd) {
+	}
+
+	@Override
+	public void leaveHSI(LogicHolder sd) {
+	}
+
 	@Override
 	public void hsiArgs(List<Slot> slots) {
 		throw new NotImplementedException();

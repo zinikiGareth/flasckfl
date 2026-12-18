@@ -1002,12 +1002,15 @@ public class Traverser implements RepositoryVisitor {
 	}
 
 	public void visitHSI(LogicHolder sd) {
+		HSIVisitor hsi = (HSIVisitor) visitor;
+		hsi.visitHSI(sd);
 		List<Slot> slots = sd.slots();
-		((HSIVisitor)visitor).hsiArgs(slots);
+		hsi.hsiArgs(slots);
 		hsiLogger.info("traversing HSI for " + sd.name().uniqueName());
 //			sd.hsiTree().dump("");
 		visitHSI(new VarMapping(), "", slots, sd.hsiCases(), null, new BackupPlan(), new DontConsiderAgain());
 		hsiLogger.info("finished HSI for " + sd.name().uniqueName());
+		hsi.leaveHSI(sd);
 	}
 	
 	public void visitLogic(LogicHolder fn) {

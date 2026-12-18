@@ -66,6 +66,7 @@ public class GuardGenerationJS {
 			oneOf(yesGuard).literal("42"); will(returnValue(r1));
 			oneOf(state).shouldCacheResult(); will(returnValue(false));
 			oneOf(yesGuard).returnObject(r1);
+			oneOf(state).generatingMethod(); will(returnValue(false));
 			oneOf(noGuard).errorNoDefaultGuard();
 		}});
 		
@@ -192,6 +193,7 @@ public class GuardGenerationJS {
 			oneOf(yesGuard2).literal("42"); will(returnValue(r2));
 			oneOf(state).shouldCacheResult(); will(returnValue(false));
 			oneOf(yesGuard2).returnObject(r2);
+			oneOf(state).generatingMethod(); will(returnValue(false));
 			oneOf(noGuard2).errorNoDefaultGuard();
 		}});
 		gen.visitCase(fcd2);

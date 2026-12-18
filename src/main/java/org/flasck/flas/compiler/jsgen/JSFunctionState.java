@@ -31,4 +31,7 @@ public interface JSFunctionState {
 	public Map<Class<?>, Map<String, Object>> moduleCaches();
 	public <T> T stateFor(Class<?> clz, String name);
 	public <T> void cacheFor(Class<?> clz, String name, T obj);
+	public boolean generatingMethod();
+	public void willGenerateMethod();
+	public void wontGenerateMethod();
 }

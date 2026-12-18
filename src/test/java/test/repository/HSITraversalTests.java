@@ -54,11 +54,13 @@ public class HSITraversalTests {
 		FunctionCaseDefn fcd = new FunctionCaseDefn(pos, intro, null, number);
 		context.checking(new Expectations() {{
 			oneOf(v).visitFunction(fn);
+			oneOf(v).visitHSI(fn);
 			oneOf(v).hsiArgs(with(any(List.class))); will(slots);
 			oneOf(v).bind(with(any(Slot.class)), with("x")); will(boundSlot);
 			oneOf(v).startInline(fi);
 			oneOf(v).visitCase(fcd);
 			oneOf(v).leaveCase(fcd);
+			oneOf(v).leaveHSI(fn);
 			oneOf(v).visitExpr(number, 0);
 			oneOf(v).visitNumericLiteral(number);
 			oneOf(v).endInline(fi);
@@ -92,12 +94,14 @@ public class HSITraversalTests {
 		CaptureAction slots = new CaptureAction(null);
 		context.checking(new Expectations() {{
 			oneOf(v).visitFunction(fn);
+			oneOf(v).visitHSI(fn);
 			oneOf(v).hsiArgs(with(any(List.class))); will(slots);
 			oneOf(v).switchOn(with(SlotMatcher.from(slots, 0)));
 			oneOf(v).withConstructor(new SolidName(LoadBuiltins.builtinPkg, "Nil"));
 			oneOf(v).startInline(fi);
 			oneOf(v).visitCase(fcd);
 			oneOf(v).leaveCase(fcd);
+			oneOf(v).leaveHSI(fn);
 			oneOf(v).visitExpr(number, 0);
 			oneOf(v).visitNumericLiteral(number);
 			oneOf(v).endInline(fi);
@@ -129,10 +133,12 @@ public class HSITraversalTests {
 		CaptureAction slots = new CaptureAction(null);
 		context.checking(new Expectations() {{
 			oneOf(v).visitFunction(fn);
+			oneOf(v).visitHSI(fn);
 			oneOf(v).hsiArgs(with(any(List.class))); will(slots);
 			oneOf(v).switchOn(with(SlotMatcher.from(slots, 0)));
 			oneOf(v).withConstructor(new SolidName(LoadBuiltins.builtinPkg, "Number"));
 			oneOf(v).bind(with(SlotMatcher.from(slots, 0)), with("x"));
+			oneOf(v).leaveHSI(fn);
 			oneOf(v).startInline(fi);
 			oneOf(v).visitCase(fcd);
 			oneOf(v).leaveCase(fcd);

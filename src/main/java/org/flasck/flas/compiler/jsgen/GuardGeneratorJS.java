@@ -43,8 +43,13 @@ public class GuardGeneratorJS extends LeafAdapter implements ResultAware {
 	
 	@Override
 	public void endInline(FunctionIntro fi) {
-		if (block != trueblock)
-			block.errorNoDefaultGuard();
+		if (block != trueblock) {
+			if (state.generatingMethod()) {
+				block.returnObject(block.makeArray());
+			} else {
+				block.errorNoDefaultGuard();
+			}
+		}
 		sv.result(null);
 	}
 
